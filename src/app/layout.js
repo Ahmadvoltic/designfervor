@@ -1,5 +1,6 @@
 import { Orbitron, Poppins } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 
 const orbitron = Orbitron({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${orbitron.variable} ${poppins.variable} antialiased`}
       >
+        <Navbar />
         {children}
       </body>
     </html>

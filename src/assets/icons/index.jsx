@@ -39,3 +39,20 @@ export const SmallStarIcon = ({
     </svg>
   );
 };
+
+export const ArrowIcon = ({ width = "21", height = "21", fill = "white" }) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 21 21"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M16.9348 6.36016L2.9674 20.3275L0.672395 18.0325L14.6398 4.06516L2.32938 4.06516L2.32938 0.82003L20.1799 0.820031L20.1799 18.6705L16.9348 18.6705L16.9348 6.36016Z"
+        fill={fill}
+      />
+    </svg>
+  );
+};
