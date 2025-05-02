@@ -1,0 +1,1 @@
+export {default as MainVideo} from "./MainVideo.mp4"

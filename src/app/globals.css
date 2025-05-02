@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-primary: #CCFF00;
+  --color-secondary: #601FE9;
+  --font-Orbitron: 'Orbitron', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-Orbitron);
+}
+.Poppins{
+  font-family: var(--font-poppins);
+}
+.border1 {
+  border: 2px solid red;
+}
+.border2 {
+  border: 2px solid green;
+}
+.border3 {
+  border: 2px solid blue;
+}
+.border4 {
+  border: 2px solid violet;
+}
+.border5 {
+  border: 2px solid orange;
 }
