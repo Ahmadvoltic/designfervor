@@ -28,3 +28,88 @@ body {
 .border5 {
   border: 2px solid orange;
 }
+#newcheckbox {
+  display: none;
+}
+
+.newtoggle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition-duration: .5s;
+}
+
+.newbars {
+  width: 100%;
+  height: 4px;
+  background-color: #601FE9;
+  border-radius: 4px;
+}
+
+#newbar2 {
+  transition-duration: .8s;
+}
+
+#newbar1,#newbar3 {
+  width: 70%;
+}
+
+#newcheckbox:checked + .newtoggle .newbars {
+  position: absolute;
+  transition-duration: .5s;
+}
+
+#newcheckbox:checked + .newtoggle #newbar2 {
+  transform: scaleX(0);
+  transition-duration: .5s;
+}
+
+#newcheckbox:checked + .newtoggle #newbar1 {
+  width: 100%;
+  transform: rotate(45deg);
+  transition-duration: .5s;
+}
+
+#newcheckbox:checked + .newtoggle #newbar3 {
+  width: 100%;
+  transform: rotate(-45deg);
+  transition-duration: .5s;
+}
+
+#newcheckbox:checked + .newtoggle {
+  transition-duration: .5s;
+  transform: rotate(180deg);
+}
+
+
+.openMobileNav{
+  animation: openNav 0.77s forwards;
+}
+@keyframes openNav {
+    0%{
+      height: 0px;
+    }
+    50%{
+      height: 350px;
+    }
+    100%{
+      height: 326px;
+    }
+}
+.offMobileNav{
+  animation: offNav 0.66s forwards;
+}
+@keyframes offNav {
+    0%{
+      height: 326px;
+    }
+    100%{
+      height: 0px;
+    }
+}

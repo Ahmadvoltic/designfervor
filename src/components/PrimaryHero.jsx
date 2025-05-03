@@ -25,7 +25,7 @@ const PrimaryHero = ({
           src={MainBackground}
         />
 
-        <div className="w-[670px] h-auto flex flex-col gap-6 items-center">
+        <div className="w-[80vw] md:w-[670px] h-auto flex flex-col gap-6 items-center">
           <SecondaryText text={primaryText} textColor="text-white" />
           <Description
             textColor="text-white"

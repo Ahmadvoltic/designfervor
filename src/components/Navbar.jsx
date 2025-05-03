@@ -4,8 +4,20 @@ import React, { useEffect, useRef, useState } from "react";
 import PrimaryButton from "./Buttons/PrimaryButton";
 import { Logo } from "@/assets/images";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const Navbar = () => {
+  const pathName = usePathname();
+  const pageMap = {
+    "/": "Home",
+    "/projects": "Projects",
+    "/about-us": "About Us",
+    "/contact-us": "Contact Us",
+    "/pricing": "Pricing",
+  };
+
+  const currentPage = pageMap[pathName] || "Home";
+
   const navLinks = [
     { label: "Home", url: "/" },
     { label: "Projects", url: "/projects" },
@@ -14,9 +26,13 @@ const Navbar = () => {
     { label: "Pricing", url: "/pricing" },
   ];
 
-  const [page, setPage] = useState("Home");
+  const [page, setPage] = useState(currentPage);
   const [showMenu, setShowMenu] = useState(true);
   const scrollTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    setPage(currentPage);
+  }, [currentPage]);
 
   // Use a plain JS object instead of TypeScript typing
   const spanPositionMap = {
@@ -49,8 +65,10 @@ const Navbar = () => {
     };
   }, []);
 
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+
   return (
-    <nav className="w-full h-auto py-5 px-25 overflow-hidden">
+    <nav className="w-full h-auto py-5 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden">
       <div className="container mx-auto w-full h-auto flex justify-between items-center gap-2.5">
         {/* Logo */}
         <div className="w-[123px] h-[38.02px] overflow-hidden flex justify-start items-center">
@@ -63,12 +81,42 @@ const Navbar = () => {
           />
         </div>
         {/* Meeting Button */}
-        <PrimaryButton buttonText="Book a Meeting with Us" />
+        <div className="hidden md:block">
+          <PrimaryButton buttonText="Book a Meeting with Us" />
+        </div>
+        <div
+          className="block md:!hidden cursor-pointer newtoggle"
+          onClick={() => setShowMobileMenu((prev) => !prev)}
+        >
+          <div className="newbars" id="newbar1"></div>
+          <div className="newbars" id="newbar2"></div>
+          <div className="newbars" id="newbar3"></div>
+        </div>
       </div>
       <div
-        className={`fixed left-1/2 -translate-x-1/2 z-40 transition-all duration-700 ${
-          showMenu ? "bottom-10" : "-bottom-full"
+        className={`w-full overflow-hidden transition-all duration-500 bg-secondary rounded-2xl mt-3 ${
+          showMobileMenu ? "openMobileNav" : "offMobileNav"
         }`}
+      >
+        <ul className="w-full h-auto flex flex-col items-center py-8 gap-3">
+          {navLinks.map((v, i) => {
+            return (
+              <Link key={i} href={v.url}>
+                <li className="text-white Poppins font-medium">{v.label}</li>
+              </Link>
+            );
+          })}
+        </ul>
+        <PrimaryButton
+          buttonText="Book a Meeting with Us!"
+          additionalStyling={`mx-auto`}
+        />
+      </div>
+
+      <div
+        className={`fixed left-1/2 -translate-x-1/2 z-40 transition-all duration-700 ${
+          showMenu ? "bottom-5 lg:bottom-5 xl:bottom-10" : "-bottom-full"
+        } hidden md:block scale-75 lg:scale-75 xl:scale-100`}
       >
         <ul className="w-fit h-auto flex justify-center items-center p-3 rounded-full bg-white relative border-2 border-solid border-primary shadow-[0px_1px_15px_0px_#0000000A]">
           {navLinks.map((v, i) => {
@@ -76,7 +124,7 @@ const Navbar = () => {
               <Link href={v.url} key={i} className="z-20">
                 <li
                   onClick={() => setPage(v.label)}
-                  className={`font-semibold text-xl text-black py-[11px] px-6 rounded-full flex justify-center items-center Poppins`}
+                  className={`font-semibold text-xl text-black whitespace-nowrap py-[11px] px-6 rounded-full Poppins`}
                 >
                   {v.label}
                 </li>
