@@ -56,3 +56,68 @@ export const ArrowIcon = ({ width = "21", height = "21", fill = "white" }) => {
     </svg>
   );
 };
+
+export const PlusIcon = () => {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 26 26"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        x="0.166992"
+        y="10.8611"
+        width="25.6667"
+        height="4.27778"
+        fill="white"
+      />
+      <rect
+        x="10.8613"
+        y="25.8335"
+        width="25.6667"
+        height="4.27778"
+        transform="rotate(-90 10.8613 25.8335)"
+        fill="white"
+      />
+    </svg>
+  );
+};
+
+export const MinusIcon = () => {
+  return (
+    <svg
+      width="26"
+      height="5"
+      viewBox="0 0 26 5"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        x="0.166992"
+        y="0.166748"
+        width="25.6667"
+        height="4.27778"
+        fill="white"
+      />
+    </svg>
+  );
+};
+
+export const SecondaryButtonArrow = () => {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 17 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M13.8554 5.02184L2.42754 16.4497L0.549808 14.572L11.9777 3.14411L1.90553 3.14411L1.90553 0.489004L16.5105 0.489005L16.5105 15.094L13.8554 15.094L13.8554 5.02184Z"
+        fill="white"
+      />
+    </svg>
+  );
+};

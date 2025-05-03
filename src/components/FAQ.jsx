@@ -1,0 +1,114 @@
+import React, { useState } from "react";
+import SectionHeader from "./SectionHeader";
+import FaqItem from "./FaqItem";
+import Image from "next/image";
+import { MainBackground } from "@/assets/images";
+import Question from "./Texts/Question";
+import Description from "./Texts/Description";
+import SecondaryButton from "./Buttons/SecondaryButton";
+
+const FAQ = () => {
+  const faqs = [
+    {
+      question: "What services does DesignTingle offer?",
+      answer:
+        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+    },
+    {
+      question: "How does the design process work?",
+      answer:
+        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+    },
+    {
+      question: "Can I request revisions during the project?",
+      answer:
+        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+    },
+    {
+      question: "What types of businesses do you typically work with?",
+      answer:
+        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+    },
+    {
+      question: "What’s your pricing like?",
+      answer:
+        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+    },
+  ];
+
+  const [openItems, setOpenItems] = useState([0]);
+  const [openItem, setOpenItem] = useState(0);
+
+  const handleToggleOld = (index) => {
+    setOpenItems(
+      (prevOpenItems) =>
+        prevOpenItems.includes(index)
+          ? prevOpenItems.filter((item) => item !== index) // Close if already open
+          : [...prevOpenItems, index] // Open if not already open
+    );
+  };
+
+  const handleToggle = (index) => {
+    setOpenItem((prevIndex) => (prevIndex === index ? null : index));
+  };
+
+  const FAQ_Video = "/videos/FAQ_Video.mp4";
+
+  return (
+    <div className="w-full h-auto pt-25 px-12 overflow-hidden">
+      <div className="container mx-auto flex flex-col gap-12">
+        <SectionHeader
+          title="FAQ'S"
+          titleColor="text-black"
+          desc="Find Answers to Common Questions About Our Services"
+          descColor="text-black"
+        />
+        <div className="w-full h-auto flex justify-between items-start gap-12">
+          <div className="w-[778px] h-auto flex flex-col gap-6">
+            {faqs.map((v, i) => {
+              return (
+                <FaqItem
+                  key={i}
+                  keyValue={i}
+                  question={v.question}
+                  answer={v.answer}
+                //   isOpen={openItems.includes(i)}
+                  isOpen={openItem === i}
+                  onToggle={() => handleToggle(i)}
+                />
+              );
+            })}
+          </div>
+          <div className="flex-1 h-auto relative rounded-3xl p-8 flex flex-col gap-5 overflow-hidden">
+            <Image
+              width={1440}
+              height={1440}
+              alt="DarkBackground"
+              className="w-full h-full object-cover absolute top-0 left-0 -z-10"
+              src={MainBackground}
+            />
+            <div className="w-full h-auto flex flex-col gap-4">
+              <Question textColor="text-white" text="Q&A" />
+              <Description
+                textColor="text-white"
+                text="If you have any more questions or need something clarified, feel free to reach out. We’d love to hear from you!"
+              />
+            </div>
+            <div className="w-full h-[429px] rounded-xl overflow-hidden flex justify-center items-center">
+              <video
+                autoPlay
+                muted
+                loop
+                className="w-full h-full object-cover"
+                src={FAQ_Video}
+              ></video>
+            </div>
+            <SecondaryButton buttonText="Contact Us" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FAQ;
