@@ -49,12 +49,15 @@ const Footer = () => {
           src={FooterBg || "this is background image"}
           alt="background image"
           fill
-        />
+          />
       </div>
 
       <div className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
           <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
         </div>
+        <div className="container mx-auto z-50">
+          
+
 
       <div className="flex w-full justify-between z-50">
         <div className="grid gap-8">
@@ -63,7 +66,7 @@ const Footer = () => {
               text="Lets Start your journey"
               textColor="text-black"
               additionalStyling=" montserrat"
-            />
+              />
           </div>
           <p className="uppercase text-[48px] leading-tight font-bold text-white">
             Partner with us to create <br />a{" "}
@@ -138,6 +141,8 @@ const Footer = () => {
 
         <Note text="DesignTingle © 2025" additionalStyling="Poppins" />
        
+      </div>
+
       </div>
     </div>
   );

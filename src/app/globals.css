@@ -32,3 +32,28 @@ body {
 .border5 {
   border: 2px solid orange;
 }
+
+
+
+.vertical-text {
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  letter-spacing: -5px;
+  line-height: 0.8;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 30s 3.4s linear infinite;
+}
