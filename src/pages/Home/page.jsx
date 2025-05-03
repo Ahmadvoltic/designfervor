@@ -1,9 +1,10 @@
 import React from 'react'
+import OurProcess from './OurProcess'
 
 const Home = () => {
   return (
     <div>
-      this is home page
+      <OurProcess/>
     </div>
   )
 }
