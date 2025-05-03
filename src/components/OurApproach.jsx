@@ -2,8 +2,29 @@ import { MainBackground } from "@/assets/images";
 import Image from "next/image";
 import React from "react";
 import SectionHeader from "./SectionHeader";
+import Description from "./Texts/Description";
 
 const OurApproach = () => {
+
+  const ApproachPoints = [
+    {
+      heading:"Strategic Design Planning",
+      desc:"Innovative designs must align with user expectations to ensure satisfaction and usability."
+    },
+    {
+      heading:"Collaborative Team Efforts",
+      desc:"Our design approach is a team effort, ensuring that your needs are met and results are achieved."
+    },
+    {
+      heading:"Visual Flow and Structure",
+      desc:"Creative designs should balance originality with user expectations for optimal results."
+    },
+    {
+      heading:"Comprehensive User Testing",
+      desc:"Effective design requires meeting user expectations to foster satisfaction and long-term loyalty."
+    },
+  ]
+
   return (
     <div className="w-full h-auto px-5 overflow-hidden">
       <div className="w-full h-auto rounded-[36px] p-12 relative overflow-hidden">
@@ -15,7 +36,19 @@ const OurApproach = () => {
           src={MainBackground}
         />
         <div className="container mx-auto h-auto flex flex-col gap-12">
-          <SectionHeader />
+          <SectionHeader title="OUR APPROACH" titleColor="text-white" desc="Explore Our Latest Design Projects and Creative Solutions" descColor="text-white" />
+          <div className="w-full h-auto grid grid-cols-4 gap-6">
+            {
+              ApproachPoints.map((v,i)=>{
+                return(
+                  <div key={i} className={`w-full h-auto flex flex-col gap-6`}>
+                    <p className={`font-medium text-2xl text-white`}>{v.heading}</p>
+                    <Description textColor="text-white" text={v.desc} />
+                  </div>
+                )
+              })
+            }
+          </div>
         </div>
       </div>
     </div>

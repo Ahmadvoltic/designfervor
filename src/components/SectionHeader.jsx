@@ -4,16 +4,16 @@ import SecondaryText from './Texts/SecondaryText'
 import Description from './Texts/Description'
 import PrimaryButton from './Buttons/PrimaryButton'
 
-const SectionHeader = () => {
+const SectionHeader = ({title="Section Header",titleColor="text-white",desc="This is description",descColor="text-white",buttonText="Let's Talk About Your Project"}) => {
   return (
     <div className='w-full h-auto flex justify-between items-start'>
       <div className='flex-1 h-auto flex justify-start items-center gap-2.5'>
         <SmallStarIcon width='40' height='40' fill='#CCFF00' />
-        <SecondaryText textColor='text-white' text='OUR APPROACH' />
+        <SecondaryText textColor={titleColor} text={title} />
       </div>
       <div className='w-[513px] h-auto flex flex-col gap-6'>
-        <Description text='Explore Our Latest Design Projects and Creative Solutions' textColor='text-white' />
-        <PrimaryButton buttonText="Let's Talk About Your Project" />
+        <Description text={desc} textColor={descColor} />
+        <PrimaryButton buttonText={buttonText} />
       </div>
     </div>
   )
