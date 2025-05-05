@@ -213,7 +213,7 @@ export const AtTheRate = ({ width = "16", height = "16", fill = "none" }) => {
   );
 };
 
-export const PhoneIcon = () => {
+export const PlanPhoneIcon = () => {
   return (
     <svg
       width="18"

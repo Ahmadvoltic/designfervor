@@ -1,4 +1,4 @@
-import { PhoneIcon, TickIcon } from "@/assets/icons";
+import { PlanPhoneIcon, TickIcon } from "@/assets/icons";
 import {
   EnterprisePlan,
   PlanIcon,
@@ -130,7 +130,7 @@ const PricingCards = () => {
                 </>
               ) : (
                 <>
-                  <PhoneIcon />
+                  <PlanPhoneIcon />
                   <p className="font-medium text-base text-black Poppins">
                     Book a call
                   </p>
