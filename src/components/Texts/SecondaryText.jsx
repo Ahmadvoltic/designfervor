@@ -1,8 +1,10 @@
 import React from "react";
 
-const SecondaryText = ({ text = "Secondary Text",textColor="text-black", additionalStyling }) => {
+const SecondaryText = ({ text = "Secondary Text",textColor="text-black", additionalStyling, dataAos, dataAosDelay }) => {
   return (
     <p
+      data-aos={dataAos}
+      data-aos-delay={dataAosDelay}
       className={`font-medium text-4xl sm:text-4xl md:text-5xl xl:text-6xl leading-[44px] sm:leading-5 uppercase ${textColor} ${additionalStyling}`}
     >
       {text}

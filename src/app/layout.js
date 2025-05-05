@@ -1,19 +1,19 @@
-import { Orbitron, Poppins,  Montserrat_Subrayada } from "next/font/google";
+import { Orbitron, Poppins, Montserrat_Subrayada } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
+import AOS from "@/components/AOS/AOS";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700","800","900"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["100","200","300","400", "500", "600", "700","800","900"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 const MontserratSubrayadaFont = Montserrat_Subrayada({
   variable: "--font-montserrat-subrayada",
@@ -31,9 +31,11 @@ export default function RootLayout({ children }) {
       <body
         className={`${orbitron.variable} ${MontserratSubrayadaFont.variable} ${poppins.variable} antialiased`}
       >
-        <Navbar />
-        {children}
-        <Footer/>
+        <AOS>
+          <Navbar />
+          {children}
+          <Footer />
+        </AOS>
       </body>
     </html>
   );

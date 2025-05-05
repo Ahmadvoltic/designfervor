@@ -3,8 +3,10 @@ import React from 'react'
 
 const ArrowCircle = () => {
   return (
-    <div className={`size-11 rounded-full bg-secondary flex justify-center items-center`}>
+    <div className={`size-11 overflow-hidden rounded-full bg-secondary relative`}>
+      <span className='arrowAni group-hover:rotate-45 transition-all duration-200'>
       <ArrowIcon />
+      </span>
     </div>
   )
 }

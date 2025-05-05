@@ -42,7 +42,7 @@ const SpecificService = () => {
         primarySection: {
           title: "Graphic Design",
           desc: "We design visually striking graphics that align with your brand, creating memorable impressions and fostering deeper connections with your audience",
-          videoSrc: "/videos/Graphic_Design.mp4",
+          videoSrc: "/videos/Graphic_Video2.mp4",
         },
         imageWithTextSection: {
           title: "Develop Your Business",
@@ -119,17 +119,17 @@ const SpecificService = () => {
   return (
     <div className="w-full h-auto">
       <PrimaryHero
-        primaryText={Details.primarySection.title}
-        primaryDesc={Details.primarySection.desc}
-        primaryVideo={Details.primarySection.videoSrc}
+        primaryText={Details?.primarySection?.title}
+        primaryDesc={Details?.primarySection?.desc}
+        primaryVideo={Details?.primarySection?.videoSrc}
       />
       <ImageWithText
-        sectionTitle={Details.imageWithTextSection.title}
-        sectionDesc={Details.imageWithTextSection.desc}
-        projects={Details.imageWithTextSection.projects}
-        customers={Details.imageWithTextSection.customers}
-        successRate={Details.imageWithTextSection.success}
-        sectionImage={Details.imageWithTextSection.imageSrc}
+        sectionTitle={Details?.imageWithTextSection?.title}
+        sectionDesc={Details?.imageWithTextSection?.desc}
+        projects={Details?.imageWithTextSection?.projects}
+        customers={Details?.imageWithTextSection?.customers}
+        successRate={Details?.imageWithTextSection?.success}
+        sectionImage={Details?.imageWithTextSection?.imageSrc}
       />
       <OurApproach />
       <OurPortfolio />

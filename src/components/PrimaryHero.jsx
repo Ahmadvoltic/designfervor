@@ -14,7 +14,10 @@ const PrimaryHero = ({
   addSection,
 }) => {
   return (
-    <div className="w-full h-auto px-5 overflow-hidden">
+    <div
+      // data-aos="zoom-out-down"
+      className="w-full h-auto overflow-hidden paddingAni"
+    >
       <div className="w-full h-auto rounded-[36px] flex flex-col items-center p-5 sm:p-12 pt-[60px] gap-[60px] relative overflow-hidden">
         {/* Absolute Background Image */}
         <Image
@@ -26,13 +29,25 @@ const PrimaryHero = ({
         />
 
         <div className="w-[80vw] md:w-[670px] h-auto flex flex-col gap-6 items-center">
-          <SecondaryText text={primaryText} textColor="text-white" additionalStyling={`text-center`} />
+          <SecondaryText
+            dataAos={`fade-up`}
+            dataAosDelay={300}
+            text={primaryText}
+            textColor="text-white"
+            additionalStyling={`text-center`}
+          />
           <Description
+            dataAos={`fade-up`}
+            dataAosDelay={350}
             textColor="text-white"
             text={primaryDesc}
             additionalStyling="text-center"
           />
-          <PrimaryButton buttonText="Let's Talk About Your Project" />
+          <PrimaryButton
+            dataAos={`fade-up`}
+            dataAosDelay={400}
+            buttonText="Let's Talk About Your Project"
+          />
         </div>
 
         {primaryVideo && (

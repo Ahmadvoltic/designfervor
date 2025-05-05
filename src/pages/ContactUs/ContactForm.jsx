@@ -62,7 +62,7 @@ const ContactForm = () => {
   const [subscribeNewsletter, setSubscribeNewsletter] = useState(false);
 
   return (
-    <div className="container mx-auto h-auto rounded-[40px] backdrop-blur-[20px] border border-solid p-3 sm:p-12 border-[#FFFFFF1A]">
+    <div data-aos="fade-up" data-aos-delay="600" className="container mx-auto h-auto rounded-[40px] backdrop-blur-[20px] border border-solid p-3 sm:p-12 border-[#FFFFFF1A]">
       <form className="w-full lg:w-[744px] mx-auto h-auto flex flex-col gap-12">
         {/* Project Type */}
         <div className="w-full h-auto flex flex-col gap-6">

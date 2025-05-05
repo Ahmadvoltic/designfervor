@@ -16,9 +16,9 @@ const JoinUs = () => {
       ></video>
       <div className="w-full h-full bg-[#FFFFFF66] backdrop-blur-[10px] absolute top-0 left-0 -z-10" />
       <div className="container mx-auto h-full flex flex-col justify-center items-center gap-4 lg:gap-10">
-        <SecondaryText text="Join Us in Changing the World" additionalStyling={`leading-[60px] text-center`} />
-        <Description text="Unleash the Full Potential of Your Brand with Creative, High-Impact Designs Tailored to Drive Results and Stand Out in Your Industry" additionalStyling={`text-center`} />
-        <PrimaryButton buttonText="Let's Talk About Your Project" />
+        <SecondaryText dataAos={`fade-up`} text="Join Us in Changing the World" additionalStyling={`leading-[60px] text-center`} />
+        <Description dataAos={`fade-up`} dataAosDelay={300} text="Unleash the Full Potential of Your Brand with Creative, High-Impact Designs Tailored to Drive Results and Stand Out in Your Industry" additionalStyling={`text-center`} />
+        <PrimaryButton dataAos={`fade-up`} dataAosDelay={400} buttonText="Let's Talk About Your Project" />
       </div>
     </div>
   );

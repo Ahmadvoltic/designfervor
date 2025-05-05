@@ -23,12 +23,12 @@ const ImageWithText = ({
       <div className="container mx-auto flex flex-col xl:flex-row justify-center items-center gap-12">
         <div className="w-full h-auto flex flex-col gap-6 sm:gap-12">
           <div className="w-full h-auto flex flex-col gap-4 sm:gap-6">
-            <p className={`font-semibold text-4xl sm:text-[44px] leading-[44px] sm:leading-5 text-black`}>
+            <p data-aos="fade-right" className={`font-semibold text-4xl sm:text-[44px] leading-[44px] sm:leading-5 text-black`}>
               {sectionTitle}
             </p>
-            <Description text={sectionDesc} />
+            <Description dataAos={`fade-right`} dataAosDelay={100} text={sectionDesc} />
           </div>
-          <div className="w-full h-auto flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
+          <div data-aos="fade-right" data-aos-delay="200" className="w-full h-auto flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
             {ProgressDetails.map((v, i) => {
               return (
                 <div
@@ -41,10 +41,10 @@ const ImageWithText = ({
               );
             })}
           </div>
-          <PrimaryButton buttonText="Let's Talk About Your Project" />
+          <PrimaryButton dataAos={`fade-right`} dataAosDelay={300} buttonText="Let's Talk About Your Project" />
         </div>
 
-        <div className="w-full h-[380px] sm:h-[571px] rounded-3xl overflow-hidden relative">
+        <div data-aos="fade-up" className="w-full h-[380px] sm:h-[571px] rounded-3xl overflow-hidden relative">
             <Image
               width={1000}
               height={1000}

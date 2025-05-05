@@ -17,7 +17,7 @@ const services = [
     title: "GRAPHIC DESIGN",
     des: "Professional graphic design services that communicate your brand message with compelling visuals and creative elements.",
     Url: "/services/graphics-design",
-    videoUrl: "/videos/UIUX_Video.mp4",
+    videoUrl: "/videos/Graphic_Video2.mp4",
   },
   {
     title: "WEB DESIGN",
@@ -86,7 +86,7 @@ const OurServices = () => {
   }, [isMobile]);
 
   return (
-    <div className="relative w-full min-h-[700px] py-16">
+    <div className="relative w-full min-h-[700px] py-16" id="our-services">
       <div className="absolute inset-0 z-0">
         <Image
           src={FooterBg || "/fallback-image.jpg"}

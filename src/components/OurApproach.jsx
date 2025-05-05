@@ -42,8 +42,8 @@ const OurApproach = () => {
               ApproachPoints.map((v,i)=>{
                 return(
                   <div key={i} className={`w-full h-auto flex flex-col gap-6`}>
-                    <p className={`font-medium text-2xl text-white`}>{v.heading}</p>
-                    <Description textColor="text-white" text={v.desc} />
+                    <p data-aos="fade-up" data-aos-delay="400" className={`font-medium text-2xl text-white`}>{v.heading}</p>
+                    <Description dataAos={`fade-up`} dataAosDelay={500} textColor="text-white" text={v.desc} />
                   </div>
                 )
               })

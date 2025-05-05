@@ -62,6 +62,8 @@ const PricingCards = () => {
       {Plans.map((v, i) => {
         return (
           <div
+            data-aos="fade-up"
+            data-aos-delay={700 + i * 200}
             key={i}
             className={`w-full rounded-3xl p-6 flex flex-col gap-12 border border-solid relative overflow-hidden border-[#FFFFFF1A]`}
             // style={{
