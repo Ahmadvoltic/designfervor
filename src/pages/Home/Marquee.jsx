@@ -28,7 +28,7 @@ const Marquee = () => {
           {messages.map((msg, index) => (
             <span
               key={index}
-              className="inline-flex items-center justify-center mr-8 uppercase text-[44px] lg:text-[55px] leading-[85px] text-white"
+              className="inline-flex items-center justify-center mr-8 uppercase text-[44px] lg:text-[55px] lg:leading-[85px] text-white"
             >
               <span className="mr-3">
                 <SmallStarIcon width="35" height="35"/>

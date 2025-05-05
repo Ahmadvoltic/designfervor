@@ -1,3 +1,4 @@
+'use client'
 import { CompanyWhiteLogo, FooterBg } from "@/assets/images";
 import Image from "next/image";
 import React from "react";
@@ -41,9 +42,19 @@ const LinksName = [
 },
 ]
 
+const scrollToFooter = () => {
+  const footerElement = document.getElementById('MainHeroSection');
+  
+  if (footerElement) {
+    footerElement.scrollIntoView({ 
+      behavior: 'smooth' 
+    });
+  }
+};
+
 const Footer = () => {
   return (
-    <div className=" relative w-full  py-20 px-12 grid gap-[100px] ">
+    <div id="footerSection" className=" relative w-full  py-20 px-12 grid gap-[100px] ">
       <div className="z-0 ">
         <Image
           src={FooterBg || "this is background image"}
@@ -52,7 +63,7 @@ const Footer = () => {
           />
       </div>
 
-      <div className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
+      <div onClick={scrollToFooter} className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
           <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
         </div>
         <div className="container grid gap-[10px] mx-auto z-50">

@@ -9,7 +9,7 @@ import React, { useEffect, useState, useRef } from "react";
 const services = [
   {
     title: "UI/UX DESIGN",
-    des: "We create seamless, engaging user experiences by blending innovative design with intuitive interfaces, focusing on enhancing satisfaction and streamlining interactions across digital platforms.",
+    des: "We create seamless, engaging user experiences by blending innovative design with intuitive interfaces, focusing on enhancing satisfaction.",
     Url: "/services/ui-ux-design",
     videoUrl: "/videos/UIUX_Video.mp4",
   },
@@ -86,16 +86,17 @@ const OurServices = () => {
   }, [isMobile]);
 
   return (
-    <div className="relative w-full min-h-[700px] py-16">
-      <div className="absolute inset-0 z-0">
+    <div className="relative w-full min-h-[700px] px-3 lg:py-16 mt-16">
+
+      <div className="absolute rounded-[36px] mx-[20px] inset-0 z-0">
         <Image
           src={FooterBg || "/fallback-image.jpg"}
           alt="background image"
           fill
+          className="rounded-[36px]"
           style={{ objectFit: "cover" }}
         />
       </div>
-
       <div className="relative z-10 container mx-auto px-4">
         <SectionHeader
           title="Our Services"
@@ -141,8 +142,8 @@ const OurServices = () => {
                     } items-center justify-center`}
                   >
                     <h3
-                      className={`text-white text-5xl font-medium tracking-wider ${
-                        isMobile ? "" : "transform -rotate-90"
+                      className={`text-white text-2xl md:text-5xl font-medium tracking-wider ${
+                        isMobile ? "lg:hidden" : "transform -rotate-90 "
                       } whitespace-nowrap z-10`}
                       style={{
                         position: "absolute",
@@ -156,20 +157,20 @@ const OurServices = () => {
                   {/* Content when hovered/active */}
                   {hoveredIndex === index && (
                     <div className="absolute inset-0 flex flex-col justify-end p-8">
-                      <div className={`flex ${isMobile ? "flex-col" : "flex-row justify-end items-end gap-8"}`}>
+                      <div className={`flex ${isMobile ? "flex-col" : "flex-row justify-start items-end gap-8"}`}>
                         {!isMobile && (
-                          <h3 className="text-white text-4xl font-medium tracking-wider transform -rotate-90 whitespace-nowrap"
+                          <h3 className="text-white text-4xl  font-medium tracking-wider transform -rotate-90 whitespace-nowrap"
                             style={{ width: "35px" }}>
                             {service.title}
                           </h3>
                         )}
                         <div className="grid gap-6">
                           {isMobile && (
-                            <h3 className="text-white text-5xl font-medium mb-2">
+                            <h3 className="text-white hidden lg:block text-2xl lg:text-5xl font-medium mb-2">
                               {service.title}
                             </h3>
                           )}
-                          <p className="text-white text-xl leading-relaxed max-w-md">
+                          <p className="text-white lg:text-xl leading-relaxed max-w-md">
                             {service.des}
                           </p>
                           <Link
