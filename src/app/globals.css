@@ -5,6 +5,7 @@
   --color-secondary: #601FE9;
   --font-Orbitron: 'Orbitron', sans-serif;
   --font-poppins: 'Poppins', sans-serif;
+  --font-montserrat-subrayada: 'Montserrat Subrayada', sans-serif;
 }
 
 body {
@@ -12,6 +13,9 @@ body {
 }
 .Poppins{
   font-family: var(--font-poppins);
+}
+.montserrat{
+  font-family: var(--font-montserrat-subrayada);
 }
 .border1 {
   border: 2px solid red;
@@ -27,6 +31,31 @@ body {
 }
 .border5 {
   border: 2px solid orange;
+}
+
+
+
+.vertical-text {
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  letter-spacing: -5px;
+  line-height: 0.8;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 30s 3.4s linear infinite;
 }
 #newcheckbox {
   display: none;
