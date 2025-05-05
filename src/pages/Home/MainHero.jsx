@@ -7,16 +7,17 @@ const MainHero = () => {
   return (
     <div className="w-full min-h-screen relative flex items-center justify-center py-20">
       {/* Background Video - Fixed autoplay and sizing */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute -z-20 top-0 left-0 w-full h-full object-cover">
         <video 
-          src="/video/MainBgVideo.mp4"
+          src="/videos/MainVideo.mp4"
           autoPlay
           muted
           loop
           playsInline
-          className="w-full h-full object-cover"
+          className="w-full h-full blur-sm object-cover"
         ></video>
       </div>
+      <div className="w-full h-full absolute top-0 left-0 -z-10 bg-[radial-gradient(33.77%_79.25%_at_50%_0%,rgba(255,255,255,0)_0%,rgba(255,255,255,0.9)_100%)] backdrop-blur-[10px]" />
 
       <div className="container mx-auto relative z-10 px-4 flex flex-col items-center">
       <div className="absolute top-16 right-[10%] rotate-12 z-10">

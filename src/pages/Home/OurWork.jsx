@@ -1,4 +1,4 @@
-import { OurWork2, OurWork3, OurworkBgStar } from "@/assets/images";
+import { OurWork1, OurWork2, OurWork3, OurworkBgStar } from "@/assets/images";
 import ArrowCircle from "@/components/Buttons/ArrowCircle";
 import SectionHeader from "@/components/SectionHeader";
 import Question from "@/components/Texts/Question";
@@ -17,7 +17,7 @@ const services = [
   {
     id: 2,
     title: "Web Design",
-    image: OurWork2,
+    image: OurWork1,
     projectsCount: "1,000+",
     position: "right",
   },

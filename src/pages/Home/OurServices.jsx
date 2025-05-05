@@ -10,32 +10,32 @@ const services = [
   {
     title: "UI/UX DESIGN",
     des: "We create seamless, engaging user experiences by blending innovative design with intuitive interfaces, focusing on enhancing satisfaction and streamlining interactions across digital platforms.",
-    Url: "#",
-    videoUrl: "/videos/AnimationWorkVideo.mp4",
+    Url: "/services/ui-ux-design",
+    videoUrl: "/videos/UIUX_Video.mp4",
   },
   {
     title: "GRAPHIC DESIGN",
     des: "Professional graphic design services that communicate your brand message with compelling visuals and creative elements.",
-    Url: "#",
-    videoUrl: "/videos/AnimationWorkVideo.mp4",
+    Url: "/services/graphics-design",
+    videoUrl: "/videos/UIUX_Video.mp4",
   },
   {
     title: "WEB DESIGN",
     des: "Custom website development that combines stunning aesthetics with powerful functionality for optimal user experience.",
-    Url: "#",
-    videoUrl: "/videos/AnimationWorkVideo.mp4",
+    Url: "/services/web-design",
+    videoUrl: "/videos/Web_Video.mp4",
   },
   {
     title: "MOTION GRAPHIC",
     des: "Dynamic motion graphics that bring your ideas to life with fluid animation and engaging visual storytelling.",
-    Url: "#",
-    videoUrl: "/videos/AnimationWorkVideo.mp4",
+    Url: "/services/motion-graphic",
+    videoUrl: "/videos/Motion_Video.mp4",
   },
   {
     title: "3D ANIMATION",
     des: "Immersive 3D animations that create depth and dimension for your brand's visual content.",
-    Url: "#",
-    videoUrl: "/videos/AnimationWorkVideo.mp4",
+    Url: "/services/3d-animation",
+    videoUrl: "/videos/Animation_Video.mp4",
   },
 ];
 
