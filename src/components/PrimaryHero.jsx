@@ -15,7 +15,7 @@ const PrimaryHero = ({
 }) => {
   return (
     <div className="w-full h-auto px-5 overflow-hidden">
-      <div className="w-full h-auto rounded-[36px] flex flex-col items-center p-12 pt-[60px] gap-[60px] relative overflow-hidden">
+      <div className="w-full h-auto rounded-[36px] flex flex-col items-center p-5 sm:p-12 pt-[60px] gap-[60px] relative overflow-hidden">
         {/* Absolute Background Image */}
         <Image
           width={1440}
@@ -26,7 +26,7 @@ const PrimaryHero = ({
         />
 
         <div className="w-[80vw] md:w-[670px] h-auto flex flex-col gap-6 items-center">
-          <SecondaryText text={primaryText} textColor="text-white" />
+          <SecondaryText text={primaryText} textColor="text-white" additionalStyling={`text-center`} />
           <Description
             textColor="text-white"
             text={primaryDesc}
@@ -36,7 +36,7 @@ const PrimaryHero = ({
         </div>
 
         {primaryVideo && (
-          <div className="w-full h-[900px] rounded-[36px] flex justify-center items-center overflow-hidden">
+          <div className="w-full sm:h-[30vh] md:h-[50vh] xl:h-[900px] rounded-[36px] flex justify-center items-center overflow-hidden">
             <video
               src={primaryVideo}
               autoPlay

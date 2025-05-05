@@ -172,9 +172,9 @@ const PrivacyPolicy = () => {
         primaryText="PRIVACY POLICY"
         primaryDesc="Protecting your privacy is our top priority. This policy outlines how we collect, use, and safeguard your information to ensure a safe and secure experience"
       />
-      <div className="w-full h-auto px-12 py-25">
-        <div className="container mx-auto flex flex-col gap-12">
-          <div className="w-full h-auto flex flex-col gap-6">
+      <div className="w-full h-auto py-5 sm:py-7 md:py-10 lg:py-12 xl:py-25 px-5 sm:px-7 md:px-10 lg:px-12">
+        <div className="container 2xl:mx-auto flex flex-col gap-6 sm:gap-12">
+          <div className="w-full h-auto flex flex-col gap-3 sm:gap-6">
             <Heading text="Privacy Policy" />
             <Line
               boldText="DesignTingle "
@@ -183,7 +183,7 @@ const PrivacyPolicy = () => {
           </div>
           {content.map((v, i) => {
             return (
-              <div key={i} className={`w-full h-auto flex flex-col gap-6`}>
+              <div key={i} className={`w-full h-auto flex flex-col gap-3 sm:gap-6`}>
                 <Heading text={v.title} />
                 <div className="w-full h-auto">
                   <Line text={v.desc} />

@@ -3,11 +3,11 @@ import React from "react";
 
 const WhyChooseUs = () => {
   return (
-    <div className="w-full h-auto pt-25 px-12 overflow-hidden">
-      <div className="container mx-auto h-auto flex justify-center gap-12 items-start">
-        <div className="w-[532px] h-[301px] relative overflow-hidden">
-          <div className="w-[420px] h-[245px] rounded-[28px] bg-[#FB9600] absolute top-0 left-0 z-20"></div>
-          <div className="w-[420px] h-[245px] rounded-[28px] bg-[#CCFF00] absolute bottom-0 right-0 z-10"></div>
+    <div className="w-full h-auto pt-5 sm:pt-7 md:pt-10 lg:pt-12 xl:pt-25 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden">
+      <div className="container mx-auto h-auto flex flex-col xl:flex-row justify-center items-center gap-12 xl:items-start">
+        <div className="w-[90vw] md:w-[532px] h-[301px] relative overflow-hidden">
+          <div className="w-[65vw] md:w-[420px] h-[200px] md:h-[245px] rounded-[28px] bg-[#FB9600] absolute top-0 left-0 z-20"></div>
+          <div className="w-[65vw] md:w-[420px] h-[200px] md:h-[245px] rounded-[28px] bg-[#CCFF00] absolute bottom-0 right-0 z-10"></div>
         </div>
         <div className="flex-1 h-auto flex flex-col gap-6">
           <p className="font-semibold text-base leading-5 text-black uppercase">

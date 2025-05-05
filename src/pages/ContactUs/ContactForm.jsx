@@ -62,11 +62,11 @@ const ContactForm = () => {
   const [subscribeNewsletter, setSubscribeNewsletter] = useState(false);
 
   return (
-    <div className="container mx-auto h-auto rounded-[40px] backdrop-blur-[20px] border border-solid p-12 border-[#FFFFFF1A]">
-      <form className="w-[744px] mx-auto h-auto flex flex-col gap-12">
+    <div className="container mx-auto h-auto rounded-[40px] backdrop-blur-[20px] border border-solid p-3 sm:p-12 border-[#FFFFFF1A]">
+      <form className="w-full lg:w-[744px] mx-auto h-auto flex flex-col gap-12">
         {/* Project Type */}
         <div className="w-full h-auto flex flex-col gap-6">
-          <p className="font-medium text-2xl text-white Poppins">
+          <p className="font-medium text-center sm:text-left text-2xl text-white Poppins">
             Project Type
           </p>
           <ul className="flex justify-center items-center flex-wrap gap-4">
@@ -75,11 +75,11 @@ const ContactForm = () => {
                 <li
                   key={i}
                   onClick={() => setProjectType(v.value)}
-                  className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-base ${
+                  className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-sm sm:text-base ${
                     projectType === v.value
                       ? "bg-primary text-black"
                       : "text-white"
-                  } transition-all duration-300 Poppins`}
+                  } transition-all duration-300 Poppins whitespace-nowrap`}
                 >
                   {v.label}
                 </li>
@@ -94,7 +94,7 @@ const ContactForm = () => {
               type="text"
               placeholder="First Name"
               id="name"
-              className="w-full h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-base placeholder:text-white Poppins text-white outline-none"
+              className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white Poppins text-white outline-none"
             />
           </div>
           <div className="w-full h-auto flex flex-col gap-1">
@@ -102,7 +102,7 @@ const ContactForm = () => {
               type="text"
               placeholder="Last Name"
               id="name"
-              className="w-full h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-base placeholder:text-white Poppins text-white outline-none"
+              className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white Poppins text-white outline-none"
             />
           </div>
           <div className="w-full h-auto flex flex-col gap-1">
@@ -110,7 +110,7 @@ const ContactForm = () => {
               type="text"
               placeholder="Email Address"
               id="name"
-              className="w-full h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-base placeholder:text-white Poppins text-white outline-none"
+              className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white Poppins text-white outline-none"
             />
           </div>
           <div className="w-full h-auto flex flex-col gap-1">
@@ -118,7 +118,7 @@ const ContactForm = () => {
               type="text"
               placeholder="Company Name"
               id="name"
-              className="w-full h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-base placeholder:text-white Poppins text-white outline-none"
+              className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white Poppins text-white outline-none"
             />
           </div>
           <div className="w-full h-auto flex flex-col gap-1">
@@ -126,14 +126,14 @@ const ContactForm = () => {
               type="text"
               placeholder="First Name"
               id="name"
-              className="w-full h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-base placeholder:text-white Poppins text-white outline-none"
+              className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white Poppins text-white outline-none"
             />
           </div>
           <div className="w-full h-auto flex flex-col gap-1 relative">
             <textarea
               id="projectDetails"
               placeholder="Project Details"
-              className="w-full h-[245px] py-6 px-5 border border-solid border-primary rounded-[32px] placeholder:font-normal placeholder:text-base placeholder:text-white Poppins text-white resize-none outline-none"
+              className="w-full h-[245px] py-6 px-5 border border-solid border-primary rounded-[32px] placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white Poppins text-white resize-none outline-none"
             />
           </div>
         </div>
@@ -146,7 +146,7 @@ const ContactForm = () => {
                 <li
                   key={i}
                   onClick={() => setBudget(v.value)}
-                  className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-base ${
+                  className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-sm sm:text-base ${
                     budget === v.value ? "bg-primary text-black" : "text-white"
                   } transition-all duration-300 Poppins`}
                 >

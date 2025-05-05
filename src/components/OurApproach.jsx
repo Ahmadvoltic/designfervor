@@ -27,7 +27,7 @@ const OurApproach = () => {
 
   return (
     <div className="w-full h-auto px-5 overflow-hidden">
-      <div className="w-full h-auto rounded-[36px] p-12 relative overflow-hidden">
+      <div className="w-full h-auto rounded-[36px] p-5 sm:p-12 relative overflow-hidden">
         <Image
           width={1440}
           height={1440}
@@ -37,7 +37,7 @@ const OurApproach = () => {
         />
         <div className="container mx-auto h-auto flex flex-col gap-12">
           <SectionHeader title="OUR APPROACH" titleColor="text-white" desc="Explore Our Latest Design Projects and Creative Solutions" descColor="text-white" />
-          <div className="w-full h-auto grid grid-cols-4 gap-6">
+          <div className="w-full h-auto grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
             {
               ApproachPoints.map((v,i)=>{
                 return(

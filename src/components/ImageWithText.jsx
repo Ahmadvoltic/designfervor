@@ -19,16 +19,16 @@ const ImageWithText = ({
     { title: "Success Rate", value: `${successRate}%` },
   ];
   return (
-    <div className={`w-full h-auto py-25 px-12`}>
-      <div className="container mx-auto flex justify-center items-center gap-12">
-        <div className="w-full h-auto flex flex-col gap-12">
-          <div className="w-full h-auto flex flex-col gap-6">
-            <p className={`font-semibold text-[44px] leading-5 text-black`}>
+    <div className={`w-full h-auto py-5 sm:py-7 md:py-10 lg:py-12 xl:py-25 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden`}>
+      <div className="container mx-auto flex flex-col xl:flex-row justify-center items-center gap-12">
+        <div className="w-full h-auto flex flex-col gap-6 sm:gap-12">
+          <div className="w-full h-auto flex flex-col gap-4 sm:gap-6">
+            <p className={`font-semibold text-4xl sm:text-[44px] leading-[44px] sm:leading-5 text-black`}>
               {sectionTitle}
             </p>
             <Description text={sectionDesc} />
           </div>
-          <div className="w-full h-auto flex justify-between items-center gap-6">
+          <div className="w-full h-auto flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-6">
             {ProgressDetails.map((v, i) => {
               return (
                 <div
@@ -44,7 +44,7 @@ const ImageWithText = ({
           <PrimaryButton buttonText="Let's Talk About Your Project" />
         </div>
 
-        <div className="w-full h-[571px] rounded-3xl overflow-hidden relative">
+        <div className="w-full h-[380px] sm:h-[571px] rounded-3xl overflow-hidden relative">
             <Image
               width={1000}
               height={1000}

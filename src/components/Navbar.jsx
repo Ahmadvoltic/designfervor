@@ -68,7 +68,7 @@ const Navbar = () => {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   return (
-    <nav className="w-full h-auto py-5 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden">
+    <nav className="w-full h-auto py-5 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden sticky top-0 bg-white z-50">
       <div className="container mx-auto w-full h-auto flex justify-between items-center gap-2.5">
         {/* Logo */}
         <div className="w-[123px] h-[38.02px] overflow-hidden flex justify-start items-center">

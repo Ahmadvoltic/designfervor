@@ -1,5 +1,10 @@
 import { PhoneIcon, TickIcon } from "@/assets/icons";
-import { EnterprisePlan, PlanIcon, ProPlan, StarterPlan } from "@/assets/images";
+import {
+  EnterprisePlan,
+  PlanIcon,
+  ProPlan,
+  StarterPlan,
+} from "@/assets/images";
 import Description from "@/components/Texts/Description";
 import Note from "@/components/Texts/Note";
 import SubTitle from "@/components/Texts/SubTitle";
@@ -53,7 +58,7 @@ const PricingCards = () => {
   ];
 
   return (
-    <div className="container mx-auto h-auto flex justify-center gap-12">
+    <div className="container mx-auto h-auto flex flex-col xl:flex-row justify-center gap-12">
       {Plans.map((v, i) => {
         return (
           <div
@@ -69,50 +74,83 @@ const PricingCards = () => {
               width={500}
               height={1100}
               alt={v.title}
-              className="w-full h-full object-cover absolute top-0 right-0 -z-10"  
+              className="w-full h-full object-cover absolute top-0 right-0 -z-10"
               src={v.image}
             />
-            <Image
-              width={200}
-              height={200}
-              alt={v.title}
-              className="size-[60px] object-contain"  
-              src={PlanIcon}
-            />
-            <div className="w-full h-auto flex flex-col gap-5">
-                <SubTitle textColor="text-white" textSize="[28px]" text={v.title} />
-                <Description textColor="text-white" text={v.subTitle} />
-            </div>
-            
-            <div className="w-full h-auto flex justify-start items-end">
-                <p className="font-medium text-[44px] leading-5 text-white">${v.price}</p>
-                <p className="font-normal Poppins text-xl text-white leading-0">/month</p>
+            <div className="w-full h-auto flex justify-between gap-2.5">
+              <div className="w-full h-auto flex flex-col gap-7 xl:gap-12">
+                <Image
+                  width={200}
+                  height={200}
+                  alt={v.title}
+                  className="size-10 sm:size-[60px] object-contain"
+                  src={PlanIcon}
+                />
+                <div className="w-full h-auto flex flex-col gap-2 sm:gap-5">
+                  <SubTitle
+                    textColor="text-white"
+                    textSize="[28px]"
+                    text={v.title}
+                  />
+                  <Description textColor="text-white" text={v.subTitle} />
+                </div>
+
+                <div className="w-full h-auto flex justify-start items-end">
+                  <p className="font-medium text-3xl sm:text-[44px] leading-[9px] sm:leading-5 text-white">
+                    ${v.price}
+                  </p>
+                  <p className="font-normal Poppins text-sm sm:text-xl text-white leading-0">
+                    /month
+                  </p>
+                </div>
+              </div>
+              <div className="w-full h-auto hidden md:flex xl:hidden justify-end">
+                <ul className="w-fit h-auto flex flex-col gap-5">
+                  {v.features.map((vs, is) => {
+                    return (
+                      <li
+                        key={is}
+                        className="w-full h-auto flex justify-start items-center gap-4"
+                      >
+                        <TickIcon />
+                        <Note text={vs} additionalStyling={`Poppins`} />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
 
-            <button className="w-full h-[52px] rounded-full bg-primary flex justify-center items-center gap-2.5">
-                {
-                    v.action === "buy" ? <>
-                    <p className="font-medium text-base text-black Poppins">Choose this plan</p>
-                    </>:<>
-                        <PhoneIcon />
-                    <p className="font-medium text-base text-black Poppins">Book a call</p>
-                    </>
-                }
+            <button className="w-full h-11 sm:h-[52px] rounded-full bg-primary flex justify-center items-center gap-2.5">
+              {v.action === "buy" ? (
+                <>
+                  <p className="font-medium text-sm sm:text-base text-black Poppins">
+                    Choose this plan
+                  </p>
+                </>
+              ) : (
+                <>
+                  <PhoneIcon />
+                  <p className="font-medium text-base text-black Poppins">
+                    Book a call
+                  </p>
+                </>
+              )}
             </button>
 
-            <ul className="w-full h-auto flex flex-col gap-5">
-                {
-                    v.features.map((vs,is)=>{
-                        return(
-                            <li key={is} className="w-full h-auto flex justify-start items-center gap-4">
-                                <TickIcon />
-                                <Note text={vs} additionalStyling={`Poppins`} />
-                            </li>
-                        )
-                    })
-                }
+            <ul className="w-full h-auto flex md:hidden xl:flex flex-col gap-3 sm:gap-5">
+              {v.features.map((vs, is) => {
+                return (
+                  <li
+                    key={is}
+                    className="w-full h-auto flex justify-start items-center gap-4"
+                  >
+                    <TickIcon />
+                    <Note text={vs} additionalStyling={`Poppins`} />
+                  </li>
+                );
+              })}
             </ul>
-
           </div>
         );
       })}

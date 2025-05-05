@@ -56,7 +56,7 @@ const FAQ = () => {
   const FAQ_Video = "/videos/FAQ_Video.mp4";
 
   return (
-    <div className="w-full h-auto pt-25 px-12 overflow-hidden">
+    <div className="w-full h-auto pt-5 sm:pt-7 md:pt-10 lg:pt-12 xl:pt-25 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden">
       <div className="container mx-auto flex flex-col gap-12">
         <SectionHeader
           title="FAQ'S"
@@ -64,8 +64,8 @@ const FAQ = () => {
           desc="Find Answers to Common Questions About Our Services"
           descColor="text-black"
         />
-        <div className="w-full h-auto flex justify-between items-start gap-12">
-          <div className="w-[778px] h-auto flex flex-col gap-6">
+        <div className="w-full h-auto flex flex-col xl:flex-row justify-between items-start gap-12">
+          <div className="w-full xl:w-[778px] h-auto flex flex-col gap-2 md:gap-4 xl:gap-6">
             {faqs.map((v, i) => {
               return (
                 <FaqItem
@@ -95,7 +95,7 @@ const FAQ = () => {
                 text="If you have any more questions or need something clarified, feel free to reach out. We’d love to hear from you!"
               />
             </div>
-            <div className="w-full h-[429px] rounded-xl overflow-hidden flex justify-center items-center">
+            <div className="w-full h-[320px] md:h-[429px] rounded-xl overflow-hidden flex justify-center items-center">
               <video
                 autoPlay
                 muted

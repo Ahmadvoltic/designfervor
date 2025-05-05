@@ -13,15 +13,18 @@ const Testimonial = () => {
 
 
   return (
-    <div className="w-full h-auto pt-25 overflow-hidden flex flex-col gap-12">
+    <div className="w-full h-auto pt-5 sm:pt-7 md:pt-10 lg:pt-12 xl:pt-25 overflow-hidden flex flex-col gap-12">
+      <div className="w-full h-auto px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25">
+
       <div className="container mx-auto h-auto">
         <SectionHeader
           title="Testimonials"
           titleColor="text-black"
           desc="See What Our Happy Clients Have to Say About Our Quality and Service"
           descColor="text-black"
-        />
+          />
       </div>
+          </div>
       <div className="w-full h-auto px-5 overflow-hidden">
         <div className="w-full h-auto rounded-[36px] py-[60px] px-12 flex flex-col justify-center items-center gap-[60px] relative overflow-hidden">
           <Image
@@ -32,7 +35,7 @@ const Testimonial = () => {
             src={MainBackground}
           />
           <CommaIcon />
-          <p className="w-[1192px] font-normal text-2xl text-white Poppins text-center">
+          <p className="w-[70vw] xl:w-[1192px] font-normal text-base md:text-2xl text-white Poppins text-center">
           Excellent customer service and I was really impressed and happy with my purchase especially as it was a last minute order which got to me in time, and when it arrived I was very happy with the design and size and so was the recipient .
           </p>
 

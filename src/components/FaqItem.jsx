@@ -16,7 +16,7 @@ const FaqItem = ({ keyValue, question, answer, delay, isOpen, onToggle }) => {
         onClick={onToggle}
         className={`relative pr-10 flex justify-between items-center w-full`}
       >
-        <Question text={question} additionalStyling={`text-left ${keyValue === 3 && "leading-8"}`} />
+        <Question text={question} additionalStyling={`text-left leading-8 xl:leading-none ${keyValue === 3 && "leading-8"}`} />
         <div
           className={`size-11 absolute bg-secondary top-0 right-0 z-20 rounded-full flex justify-center items-center transition-transform duration-300`}
         >
@@ -28,9 +28,9 @@ const FaqItem = ({ keyValue, question, answer, delay, isOpen, onToggle }) => {
       <div
         className={`${
           isOpen ? "h-auto" : "h-0"
-        } transition-all duration-200 overflow-hidden w-[670px]`}
+        } transition-all duration-200 overflow-hidden w-full xl:w-[670px]`}
       >
-        <p className={`font-medium text-xl text-black Poppins`}>{answer}</p>
+        <p className={`font-medium text-base md:text-xl text-black Poppins`}>{answer}</p>
       </div>
     </div>
   );
