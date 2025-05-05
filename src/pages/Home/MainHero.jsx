@@ -19,19 +19,22 @@ const MainHero = () => {
       </div>
 
       <div className="container mx-auto relative z-10 px-4 flex flex-col items-center">
+      <div className="absolute top-16 right-[10%] rotate-12 z-10">
+        <SmallStarIcon width="50" height="50" fill="#CCFF00" />
+      </div>
         {/* Top badge - Centered */}
         <div className="py-[10px] px-6 bg-secondary text-white text-center text-sm font-medium uppercase tracking-wider montserrat rounded-[12px] w-fit mx-auto mb-8">
           Crafting Experiences that inspire
         </div>
         
         {/* Main headline */}
-        <div className="text-center">
-          <h1 className="text-[132px] font-[600] leading-[0.9] tracking-tight text-black">
+        <div className=" text-[60px] md:text-[100px] lg:text-[132px] font-[600] leading-[132px] text-center">
+          <h1 className="  leading-[0.9] tracking-tight text-black">
             Elevate Your
           </h1>
           
           <div className="flex items-center justify-center">
-            <h1 className="text-[132px] font-[600] leading-[0.9] tracking-tight text-black">
+            <h1 className=" tracking-tight text-black">
               Brand
             </h1>
             
@@ -44,7 +47,7 @@ const MainHero = () => {
               </div>
             </div>
             
-            <h1 className="text-[132px] font-[600] leading-[0.9] tracking-tight text-black">
+            <h1 className="  tracking-tight text-black">
               With our
             </h1>
           </div>
@@ -52,31 +55,31 @@ const MainHero = () => {
           <div className="flex items-center justify-center">
             {/* Creative with background - Fixed overflow */}
             <div className="relative">
-              <div className="relative w-[480px] h-[110px] rounded-full overflow-hidden">
+              <div className="relative px-15 w-[604px] h-[128px] rounded-full overflow-hidden">
                 <Image
                   src={TextBg}
                   alt="background text image"
                   fill
                   className="object-cover"
                 />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-white text-[132px] font-[600] leading-[1.1]">Creative</span>
+                <div className="absolute  inset-0 flex items-center justify-center">
+                  <span className="text-white  text-[100px]  leading-[1.1]">Creative</span>
                 </div>
               </div>
             </div>
             
-            {/* Magic - Properly aligned */}
-            <h1 className="text-[132px] font-[600] leading-[0.9] tracking-tight text-black ml-6">
+          
+            <h1 className="  tracking-tight text-black ml-6">
               Magic
             </h1>
           </div>
         </div>
       </div>
       
-      {/* Top right star */}
-      <div className="absolute top-16 right-16 z-10">
-        <SmallStarIcon width="36" height="36" fill="#CCFF00" />
-      </div>
+      <div className="z-[50] absolute bottom-[46px]  right-[48px] bg-[#EFE9FD] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
+          <span className="w-[14px] h-[14px] rounded-full bg-secondary block"></span>
+        </div>
+      
     </div>
   );
 };

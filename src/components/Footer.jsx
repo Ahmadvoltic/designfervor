@@ -43,7 +43,7 @@ const LinksName = [
 
 const Footer = () => {
   return (
-    <div className=" relative w-full py-20 px-12 grid gap-[100px] ">
+    <div className=" relative w-full  py-20 px-12 grid gap-[100px] ">
       <div className="z-0 ">
         <Image
           src={FooterBg || "this is background image"}
@@ -55,11 +55,11 @@ const Footer = () => {
       <div className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
           <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
         </div>
-        <div className="container mx-auto z-50">
+        <div className="container grid gap-[10px] mx-auto z-50">
           
 
 
-      <div className="flex w-full justify-between z-50">
+      <div className="md:flex w-full grid gap-[10px] justify-between z-50">
         <div className="grid gap-8">
           <div className="rounded-[8px]  w-[257px]  bg-primary gap-[10px] py-[10px] px-3">
             <Note
@@ -68,7 +68,7 @@ const Footer = () => {
               additionalStyling=" montserrat"
               />
           </div>
-          <p className="uppercase text-[48px] leading-tight font-bold text-white">
+          <p className="uppercase text-[30px]  md:text-[48px] leading-tight font-bold text-white">
             Partner with us to create <br />a{" "}
             <span className="bg-primary rounded-[12px] px-4 py-1 text-black">
               compelling
@@ -118,7 +118,7 @@ const Footer = () => {
 
        
       </div>
-      <div className="z-50 flex justify-between items-center">
+      <div className="z-50 lg:flex grid gap-[10px] py-[10px] justify-between items-center">
         <Image
           src={CompanyWhiteLogo || "this is company logo"}
           alt="this is company logo"
@@ -126,7 +126,7 @@ const Footer = () => {
           height={46}
         />
 
-        <div className="flex gap-5">
+        <div className="flex flex-col md:flex-row gap-5">
           {
 
             LinksName.map((v,i)=>(

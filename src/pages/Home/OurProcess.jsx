@@ -57,7 +57,7 @@ const OurProcess = () => {
           title="Our Process"
           desc="A streamlined approach to delivering tailored design solutions."
         />
-        <div className="flex w-full gap-4 py-8">
+        <div className="lg:flex w-full gap-4 py-8">
           {steps.map((step) => (
             <div
               key={step.id}
@@ -94,7 +94,7 @@ const OurProcess = () => {
           ))}
         </div>
         <div>
-          <p className="text-[58px] leading-[72px] uppercase font-medium text-white tracking-wide">
+          <p className="text-[30px] md:text-[58px] leading-[72px] uppercase font-medium text-white tracking-wide">
             We work closely with clients
             <br />
             to understand their goals and
