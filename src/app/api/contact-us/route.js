@@ -17,21 +17,47 @@ export async function GET() {
   }
 }
 
-export async function POST(req) {
+export async function POST(req,res) {
   try {
+    
+    
     await connect(); // Connect to the database
-    const { name, email, phone, message, services } = await req.json(); // Parse request body
+    const data = await req.json();
+    const {
+      projectType,
+      firstName,
+      lastName,
+      email,
+      companyName,
+      phoneNumber,
+      projectDetails,
+      budget,
+      newsLetterSub
+    }
+    = data; // Parse request body
+    console.log("console body:",data)
 
     // if (!name || !email || !phone || !message) {
     //   return NextResponse.json({ success: false, message: "All fields are required!" }, { status: 400 });
     // }
 
-    const newMessage = new Contact({ name, email, phone, message, services });
+    const newMessage = new Contact({
+      projectType,
+      firstName,
+      lastName,
+      email,
+      companyName,
+      phoneNumber,
+      projectDetails,
+      budget,
+      newsLetterSub
+    }
+    );
     await newMessage.save(); // Save message to database
 
     // Send Emails
-    await sendAdminNotification(name, email, phone, message);
-    await sendUserConfirmation(email, name);
+    await sendAdminNotification({name:firstName, email, phone:phoneNumber, message:projectDetails});
+    await sendUserConfirmation({email, name:firstName});
 
     return NextResponse.json(
       {
@@ -51,7 +77,7 @@ export async function POST(req) {
 }
 
 // Function to send email notification to Admin
-async function sendAdminNotification(name, email, phone, message) {
+async function sendAdminNotification({name, email, phone, message}) {
   try {
     const transporter = nodemailer.createTransport({
       service: "Gmail",
@@ -98,7 +124,7 @@ async function sendAdminNotification(name, email, phone, message) {
 }
 
 // Function to send a Thank You email to the User
-async function sendUserConfirmation(email, name) {
+async function sendUserConfirmation({email, name}) {
   try {
     const transporter = nodemailer.createTransport({
       service: "Gmail",

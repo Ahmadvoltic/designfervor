@@ -1,4 +1,5 @@
 import { SecondaryButtonArrow } from "@/assets/icons";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 const SecondaryButton = ({
@@ -6,13 +7,16 @@ const SecondaryButton = ({
   textColor = "text-white",
   buttonText = "Secondary Button",
   dataAos,
-  dataAosDelay
+  dataAosDelay,
+  goto, 
 }) => {
+  const router = useRouter()
   return (
     <button
+      onClick={()=>router.push(goto)}
       data-aos={dataAos}
       data-aos-delay={dataAosDelay}
-      className={`${width} h-12 rounded-full flex justify-center items-center gap-1 border-2 border-solid border-primary`}
+      className={`${width} h-12 rounded-full flex justify-center items-center gap-1 border-2 border-solid border-primary cursor-pointer`}
     >
       <p className={`font-medium text-base ${textColor} Poppins`}>
         {buttonText}

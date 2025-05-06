@@ -142,8 +142,9 @@ const Navbar = () => {
       >
         {/* Logo */}
         <div
+          onClick={()=> router.push("/")}
           data-aos="fade-right"
-          className="w-[123px] h-[38.02px] overflow-hidden flex justify-start items-center"
+          className="w-[123px] h-[38.02px] overflow-hidden cursor-pointer flex justify-start items-center"
         >
           <Image
             width={130}

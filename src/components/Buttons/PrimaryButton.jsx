@@ -1,5 +1,7 @@
+"use client";
 import React from "react";
 import ArrowCircle from "./ArrowCircle";
+import { useRouter } from "next/navigation";
 
 const PrimaryButton = ({
   buttonText = "Primary Button",
@@ -8,10 +10,18 @@ const PrimaryButton = ({
   dataAos,
   dataAosDelay,
   onClick,
+  goto = "/contact-us",
 }) => {
+  const router = useRouter();
   return (
     <button
-      onClick={onClick}
+    onClick={() => {
+      if (onClick) {
+        onClick();
+      } else {
+        router.push(goto);
+      }
+    }}
       data-aos={dataAos}
       data-aos-delay={dataAosDelay}
       className={`anibutton ${width} h-[52px] transition-all duration-300 rounded-full text-black bg-primary border-none cursor-pointer overflow-hidden pr-1 pl-4 flex justify-between items-center gap-2.5 font-medium text-base Poppins ${additionalStyling}`}

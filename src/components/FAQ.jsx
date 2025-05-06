@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import SectionHeader from "./SectionHeader";
 import FaqItem from "./FaqItem";
@@ -9,6 +9,8 @@ import Description from "./Texts/Description";
 import SecondaryButton from "./Buttons/SecondaryButton";
 
 const FAQ = () => {
+
+
   const faqs = [
     {
       question: "What services does DesignTingle offer?",
@@ -65,7 +67,10 @@ const FAQ = () => {
           descColor="text-black"
         />
         <div className="w-full h-auto flex flex-col xl:flex-row justify-between items-start gap-12">
-          <div data-aos="fade-up" className="w-full xl:w-[778px] h-auto flex flex-col gap-2 md:gap-4 xl:gap-6">
+          <div
+            data-aos="fade-up"
+            className="w-full xl:w-[778px] h-auto flex flex-col gap-2 md:gap-4 xl:gap-6"
+          >
             {faqs.map((v, i) => {
               return (
                 <FaqItem
@@ -73,7 +78,7 @@ const FAQ = () => {
                   keyValue={i}
                   question={v.question}
                   answer={v.answer}
-                //   isOpen={openItems.includes(i)}
+                  //   isOpen={openItems.includes(i)}
                   isOpen={openItem === i}
                   onToggle={() => handleToggle(i)}
                 />
@@ -88,7 +93,10 @@ const FAQ = () => {
               className="w-full h-full object-cover absolute top-0 left-0 -z-10"
               src={MainBackground}
             />
-            <div data-aos="fade-down" className="w-full h-auto flex flex-col gap-4">
+            <div
+              data-aos="fade-down"
+              className="w-full h-auto flex flex-col gap-4"
+            >
               <Question textColor="text-white" text="Q&A" />
               <Description
                 textColor="text-white"
@@ -104,7 +112,7 @@ const FAQ = () => {
                 src={FAQ_Video}
               ></video>
             </div>
-            <SecondaryButton dataAos={`fade-up`} buttonText="Contact Us" />
+            <SecondaryButton goto={`/contact-us`} dataAos={`fade-up`} buttonText="Contact Us" />
           </div>
         </div>
       </div>
