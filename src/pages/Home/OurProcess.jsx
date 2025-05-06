@@ -39,25 +39,26 @@ const OurProcess = () => {
       {" "}
       {/* Added min-height */}
       {/* Background Image Container */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute rounded-[36px] mx-[20px] inset-0 z-0">
         {" "}
         {/* Added proper positioning */}
         <Image
           src={FooterBg || "/fallback-image.jpg"}
           alt="background image"
           fill
+          className="rounded-[36px]"
           style={{ objectFit: "cover" }}
         />
       </div>
       {/* Content Container */}
-      <div className="container mx-auto  relative z-10 py-15 grid gap-[60px]">
+      <div className="container mx-auto  relative z-10 py-15 px-1 grid gap-[60px]">
         {" "}
         {/* Added relative and padding */}
         <SectionHeader
           title="Our Process"
           desc="A streamlined approach to delivering tailored design solutions."
         />
-        <div className="lg:flex w-full gap-4 py-8">
+        <div className="lg:flex w-full grid gap-4 py-8">
           {steps.map((step) => (
             <div
               key={step.id}
@@ -94,7 +95,7 @@ const OurProcess = () => {
           ))}
         </div>
         <div>
-          <p className="text-[30px] md:text-[58px] leading-[72px] uppercase font-medium text-white tracking-wide">
+          <p className="text-[30px] md:text-[58px] md:leading-[72px] uppercase font-medium text-white tracking-wide">
             We work closely with clients
             <br />
             to understand their goals and

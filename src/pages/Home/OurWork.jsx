@@ -1,4 +1,4 @@
-import { OurWork1, OurWork2, OurWork3, OurworkBgStar } from "@/assets/images";
+import { OurWork2, OurWork3, OurworkBgStar } from "@/assets/images";
 import ArrowCircle from "@/components/Buttons/ArrowCircle";
 import SectionHeader from "@/components/SectionHeader";
 import Question from "@/components/Texts/Question";
@@ -17,7 +17,7 @@ const services = [
   {
     id: 2,
     title: "Web Design",
-    image: OurWork1,
+    image: OurWork2,
     projectsCount: "1,000+",
     position: "right",
   },
@@ -40,7 +40,7 @@ const services = [
 const OurWork = () => {
   return (
     <div className="relative w-full py-[100px]">
-      <div className="absolute top-0 right-0 z-0 ">
+      <div className="absolute top-0 right-0 -z-0 ">
         <Image
           src={OurworkBgStar || "this is background image"}
           alt="background image"
@@ -59,10 +59,10 @@ const OurWork = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-7xl mx-auto p-4">
           {services.map((service) => (
-            <div key={service.id}  className={`grid gap-5 self-start ${service.id % 2 === 0 ? 'mt-[100px]' : ''}`}>
+            <div key={service.id}  className={`grid gap-5 self-start ${service.id % 2 === 0 ? 'md:mt-[100px]' : ''}`}>
               <div>
                 {service.image ? (
-                  <Image src={service.image} alt="this is Our work Image"   className="rounded-4xl" />
+                  <Image src={service.image} alt="this is Our work Image"   className="rounded-4xl " />
                 ) : (
                   <video
                     src={service.video}
