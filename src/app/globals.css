@@ -398,16 +398,18 @@ body {
 
 
 /* Animated Button CSS */
-
 .anibutton {
   white-space: nowrap;
   text-overflow: ellipsis;
-  /* transition: background-color 0.3s; */
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
 }
 
 .anibutton__icon-wrapper {
   flex-shrink: 0;
   overflow: hidden;
+  position: relative;
 }
 
 .anibutton:hover .anibutton__icon-wrapper {
@@ -429,15 +431,9 @@ body {
   transform: translate(0);
 }
 
-
 .anibutton:hover {
   transform: scale(1.05);
   border-color: #fff9;
-}
-
-
-.anibutton:hover::before {
-  animation: shine 1.5s ease-out infinite;
 }
 
 .anibutton::before {
@@ -450,13 +446,16 @@ body {
     rgba(255, 255, 255, 0) 30%,
     rgba(255, 255, 255, 1),
     rgba(255, 255, 255, 0) 70%
-    );
-    top: 0;
-    left: -100px;
-    opacity: 0.6;
-  }
-  
-  /* rgba(255, 255, 255, 0.8), */
+  );
+  top: 0;
+  left: -100px;
+  opacity: 0.6;
+}
+
+.anibutton:hover::before {
+  animation: shine 1.5s ease-out infinite;
+}
+
 @keyframes shine {
   0% {
     left: -100px;
