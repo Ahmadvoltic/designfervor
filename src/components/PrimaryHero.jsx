@@ -6,19 +6,23 @@ import Description from "./Texts/Description";
 import PrimaryButton from "./Buttons/PrimaryButton";
 import PricingCards from "@/pages/Pricing/PricingCards";
 import ContactForm from "@/pages/ContactUs/ContactForm";
+import NotFoundSection from "@/pages/NotFound/NotFoundSection";
 
 const PrimaryHero = ({
   primaryText,
   primaryDesc,
   primaryVideo,
   addSection,
+  primaryHeight = "h-auto",
 }) => {
   return (
     <div
       // data-aos="zoom-out-down"
-      className="w-full h-auto overflow-hidden paddingAni"
+      className={`w-full ${primaryHeight} overflow-hidden paddingAni`}
     >
-      <div className="w-full h-auto rounded-[36px] flex flex-col items-center p-5 sm:p-12 pt-[60px] gap-[60px] relative overflow-hidden">
+      <div
+        className={`w-full ${primaryHeight} rounded-[36px] flex flex-col items-center p-5 sm:p-12 pt-[60px] gap-[60px] relative overflow-hidden`}
+      >
         {/* Absolute Background Image */}
         <Image
           width={1440}
@@ -28,27 +32,29 @@ const PrimaryHero = ({
           src={MainBackground}
         />
 
-        <div className="w-[80vw] md:w-[670px] h-auto flex flex-col gap-6 items-center">
-          <SecondaryText
-            dataAos={`fade-up`}
-            dataAosDelay={300}
-            text={primaryText}
-            textColor="text-white"
-            additionalStyling={`text-center`}
-          />
-          <Description
-            dataAos={`fade-up`}
-            dataAosDelay={350}
-            textColor="text-white"
-            text={primaryDesc}
-            additionalStyling="text-center"
-          />
-          <PrimaryButton
-            dataAos={`fade-up`}
-            dataAosDelay={400}
-            buttonText="Let's Talk About Your Project"
-          />
-        </div>
+        {primaryText && primaryDesc && (
+          <div className="w-[80vw] md:w-[670px] h-auto flex flex-col gap-6 items-center">
+            <SecondaryText
+              dataAos={`fade-up`}
+              dataAosDelay={300}
+              text={primaryText}
+              textColor="text-white"
+              additionalStyling={`text-center`}
+            />
+            <Description
+              dataAos={`fade-up`}
+              dataAosDelay={350}
+              textColor="text-white"
+              text={primaryDesc}
+              additionalStyling="text-center"
+            />
+            <PrimaryButton
+              dataAos={`fade-up`}
+              dataAosDelay={400}
+              buttonText="Let's Talk About Your Project"
+            />
+          </div>
+        )}
 
         {primaryVideo && (
           <div className="w-full sm:h-[30vh] md:h-[50vh] xl:h-[900px] rounded-[36px] flex justify-center items-center overflow-hidden">
@@ -63,6 +69,7 @@ const PrimaryHero = ({
         )}
         {addSection === "Pricing" && <PricingCards />}
         {addSection === "Contact-Form" && <ContactForm />}
+        {addSection === "NotFound" && <NotFoundSection />}
       </div>
     </div>
   );

@@ -59,7 +59,7 @@ const Footer = () => {
     }
   };
   return (
-    <div className=" relative w-full py-5 sm:py-7 md:py-10 lg:py-12 xl:py-20 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-12 z-[100] grid gap-[100px] overflow-hidden">
+    <div className="relative w-full py-5 sm:py-7 md:py-10 lg:py-12 xl:py-20 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-12 z-[100] grid gap-[100px] overflow-hidden">
       <Image
         width={1440}
         height={1440}
