@@ -44,21 +44,19 @@ const LinksName = [
 ];
 
 const scrollToFooter = () => {
-  const footerElement = document.getElementById('MainHeroSection');
-  
+  const footerElement = document.getElementById("MainHeroSection");
+
   if (footerElement) {
-    footerElement.scrollIntoView({ 
-      behavior: 'smooth' 
+    footerElement.scrollIntoView({
+      behavior: "smooth",
     });
   }
 };
- 
-
 
 const Footer = () => {
   const router = useRouter();
   const pathName = usePathname();
-  
+
   const handleScrollToServices = (e) => {
     if (pathName === "/") {
       const section = document.getElementById("our-services");
@@ -70,7 +68,10 @@ const Footer = () => {
     }
   };
   return (
-    <div id="footerSection"  className="relative w-full py-5 sm:py-7 md:py-10 lg:py-12 xl:py-20 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-12 z-[100] grid gap-[100px] overflow-hidden">
+    <div
+      id="footerSection"
+      className="relative w-full py-5 sm:py-7 md:py-10 lg:py-12 xl:py-20 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-12 z-[100] grid gap-[100px] overflow-hidden"
+    >
       <Image
         width={1440}
         height={1440}
@@ -78,9 +79,12 @@ const Footer = () => {
         className="w-full h-full object-cover absolute top-0 left-0 -z-10"
         src={MainBackground}
       />
-      <div onClick={scrollToFooter} className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
-          <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
-        </div>
+      <div
+        onClick={scrollToFooter}
+        className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2"
+      >
+        <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
+      </div>
       <div className="w-full 2xl:container flex flex-col gap-10 lg:gap-25 mx-auto">
         <div className="flex flex-col xl:flex-row w-full gap-2.5 justify-between">
           <div data-aos="fade-right" className="grid gap-8">

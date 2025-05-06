@@ -86,8 +86,10 @@ const OurServices = () => {
   }, [isMobile]);
 
   return (
-    <div className="relative w-full min-h-[700px] px-3 lg:py-16 mt-16" id="our-services">
-
+    <div
+      className="relative w-full min-h-[700px] px-5 py-16 mt-16 overflow-hidden"
+      id="our-services"
+    >
       <div className="absolute rounded-[36px] mx-[20px] inset-0 z-0">
         <Image
           src={FooterBg || "/fallback-image.jpg"}
@@ -97,14 +99,14 @@ const OurServices = () => {
           style={{ objectFit: "cover" }}
         />
       </div>
-      <div className="relative z-10 container mx-auto px-4">
+      <div className="relative z-10 w-full  px-5 sm:px-7 md:px-10 lg:px-12 2xl:px-0 2xl:container 2xl:mx-auto">
         <SectionHeader
           title="Our Services"
           desc="Tailored Creative Solutions to Elevate Your Brand and Business"
         />
 
         <div className="mt-16">
-          <div className="flex flex-col lg:flex-row justify-center gap-2">
+          <div data-aos="fade-up" className="flex flex-col lg:flex-row justify-center gap-2">
             {services.map((service, index) => {
               // Save refs for mobile scroll detection
               const setServiceRef = (el) => {
@@ -118,9 +120,15 @@ const OurServices = () => {
                   onMouseEnter={() => !isMobile && setHoveredIndex(index)}
                   onClick={() => isMobile && setHoveredIndex(index)}
                   className={`relative rounded-lg overflow-hidden transition-all duration-500 ease-in-out 
-                    ${hoveredIndex === index 
-                      ? isMobile ? "h-[600px] mb-4" : "lg:w-[45%] h-[600px]" 
-                      : isMobile ? "h-[150px] mb-4" : "lg:w-[13.75%] h-[600px]"}`}
+                    ${
+                      hoveredIndex === index
+                        ? isMobile
+                          ? "h-[500px] mb-4"
+                          : "lg:w-[45%] h-[600px]"
+                        : isMobile
+                        ? "h-[150px] mb-4"
+                        : "lg:w-[13.75%] h-[600px]"
+                    }`}
                 >
                   {/* Background Image or Video */}
                   <video
@@ -132,10 +140,8 @@ const OurServices = () => {
                     className="absolute blur-sm inset-0 w-full h-full object-cover"
                   ></video>
 
-              
                   <div className="absolute inset-0  bg-black opacity-55"></div>
 
-          
                   <div
                     className={`absolute inset-0 ${
                       hoveredIndex === index && !isMobile ? "hidden" : "flex"
@@ -143,12 +149,8 @@ const OurServices = () => {
                   >
                     <h3
                       className={`text-white text-2xl md:text-5xl font-medium tracking-wider ${
-                        isMobile ? "lg:hidden" : "transform -rotate-90 "
-                      } whitespace-nowrap z-10`}
-                      style={{
-                        position: "absolute",
-                        transformOrigin: "center center",
-                      }}
+                        isMobile ? "lg:hidden" : "transform -rotate-90"
+                      } whitespace-nowrap z-10 absolute ${hoveredIndex === index ? "top-8 left-8":""}`}
                     >
                       {service.title}
                     </h3>
@@ -157,10 +159,18 @@ const OurServices = () => {
                   {/* Content when hovered/active */}
                   {hoveredIndex === index && (
                     <div className="absolute inset-0 flex flex-col justify-end p-8">
-                      <div className={`flex ${isMobile ? "flex-col" : "flex-row justify-start items-end gap-8"}`}>
+                      <div
+                        className={`flex ${
+                          isMobile
+                            ? "flex-col"
+                            : "flex-row justify-start items-end gap-8"
+                        }`}
+                      >
                         {!isMobile && (
-                          <h3 className="text-white text-4xl  font-medium tracking-wider transform -rotate-90 whitespace-nowrap"
-                            style={{ width: "35px" }}>
+                          <h3
+                            className="text-white text-4xl  font-medium tracking-wider transform -rotate-90 whitespace-nowrap"
+                            style={{ width: "35px" }}
+                          >
                             {service.title}
                           </h3>
                         )}
@@ -170,7 +180,7 @@ const OurServices = () => {
                               {service.title}
                             </h3>
                           )}
-                          <p className="text-white lg:text-xl leading-relaxed max-w-md">
+                          <p className="text-white lg:text-xl leading-relaxed max-w-md descOpacity">
                             {service.des}
                           </p>
                           <Link
@@ -315,9 +325,9 @@ export default OurServices;
 //                   key={index}
 //                   onMouseEnter={() => !isMobile && setHoveredIndex(index)}
 //                   onClick={() => isMobile && setHoveredIndex(index)}
-//                   className={`relative rounded-lg overflow-hidden transition-all duration-500 ease-in-out 
-//                     ${hoveredIndex === index 
-//                       ? isMobile ? "h-[600px] mb-4" : "lg:w-[45%] h-[695px]" 
+//                   className={`relative rounded-lg overflow-hidden transition-all duration-500 ease-in-out
+//                     ${hoveredIndex === index
+//                       ? isMobile ? "h-[600px] mb-4" : "lg:w-[45%] h-[695px]"
 //                       : isMobile ? "h-[150px] mb-4" : "lg:w-[172px] h-[695px]"}`}
 //                 >
 //                   {/* Background Image or Video */}
@@ -387,4 +397,3 @@ export default OurServices;
 // };
 
 // export default OurServices;
-

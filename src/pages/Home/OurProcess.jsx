@@ -35,7 +35,7 @@ const steps = [
 
 const OurProcess = () => {
   return (
-    <div className="relative w-full px-5 min-h-[400px]">
+    <div className="relative w-full px-5 min-h-[400px] overflow-hidden">
       {" "}
       {/* Added min-height */}
       {/* Background Image Container */}
@@ -51,16 +51,19 @@ const OurProcess = () => {
         />
       </div>
       {/* Content Container */}
-      <div className="container mx-auto  relative z-10 py-15 px-1 grid gap-[60px]">
+      <div className="w-full px-5 sm:px-7 md:px-10 lg:px-12 2xl:px-0 2xl:container 2xl:mx-auto relative z-10 py-15 flex flex-col gap-[60px]">
         {" "}
         {/* Added relative and padding */}
         <SectionHeader
           title="Our Process"
           desc="A streamlined approach to delivering tailored design solutions."
         />
-        <div className="lg:flex w-full grid gap-4 py-8">
-          {steps.map((step) => (
+        <div className="lg:flex w-full grid gap-6 py-8">
+          {steps.map((step, i) => (
             <div
+              data-aos={
+                i === 0 ? "fade-up-right" : i === 1 ? "fade-up" : "fade-up-left"
+              }
               key={step.id}
               className={`${step.bgColor} rounded-[24px] flex flex-col px-4 pt-4 pb-8 gap-5  relative`}
             >
@@ -95,7 +98,7 @@ const OurProcess = () => {
           ))}
         </div>
         <div>
-          <p className="text-[30px] md:text-[58px] md:leading-[72px] uppercase font-medium text-white tracking-wide">
+          <p data-aos="fade-right" className="text-[30px] md:text-[58px] md:leading-[72px] uppercase font-medium text-white tracking-wide">
             We work closely with clients
             <br />
             to understand their goals and
