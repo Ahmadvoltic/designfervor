@@ -185,7 +185,7 @@ const OurServices = () => {
                           </p>
                           <Link
                             href={service.Url}
-                            className="inline-flex  Poppins items-center gap-1 w-full justify-center h-[48px] text-white border border-primary rounded-full px-8 py-2 font-medium transition-colors duration-300"
+                            className="inline-flex descOpacity Poppins items-center gap-1 w-full justify-center h-[48px] text-white border border-primary rounded-full px-8 py-2 font-medium transition-colors duration-300"
                           >
                             View Detail
                             <ArrowIcon width="15" height="15" />
