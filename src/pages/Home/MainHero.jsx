@@ -3,17 +3,24 @@
 import { SmallStarIcon } from "@/assets/icons";
 import { TextBg } from "@/assets/images";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 
 const MainHero = () => {
 
+  const [scrollButton, setScrollButton ] = useState(false)
+
   const scrollToFooter = () => {
     const footerElement = document.getElementById('footerSection');
-    
+    setScrollButton(true)
+    setTimeout(() => {
+      setScrollButton(false)
+    }, 2000);
     if (footerElement) {
-      footerElement.scrollIntoView({ 
-        behavior: 'smooth' 
-      });
+      setTimeout(() => {
+        footerElement.scrollIntoView({ 
+          behavior: 'smooth' 
+        });
+      }, 300);
     }
   };
   return (
@@ -98,7 +105,7 @@ const MainHero = () => {
       </div>
       
       {/* Scroll indicator - responsive positioning */}
-      <div  onClick={scrollToFooter} className="z-[50] absolute bottom-[20px] md:bottom-[30px] lg:bottom-[46px] right-[20px] md:right-[30px] lg:right-[48px] bg-[#EFE9FD] h-[40px] md:h-[46px] lg:h-[52px] w-[22px] md:w-[25px] lg:w-[28px] rounded-full flex items-start justify-center pt-2">
+      <div  onClick={scrollToFooter} className={`z-[50] absolute bottom-[20px] md:bottom-[30px] lg:bottom-[46px] right-[20px] md:right-[30px] lg:right-[48px] bg-[#EFE9FD] h-[40px] md:h-[46px] lg:h-[52px] w-[22px] md:w-[25px] lg:w-[28px] rounded-full flex transition-all duration-300 ${scrollButton ? "pt-8":"pt-2"} justify-center items-start`}>
         <span className="w-[10px] md:w-[12px] lg:w-[14px] h-[10px] md:h-[12px] lg:h-[14px] rounded-full bg-secondary block"></span>
       </div>
     </div>

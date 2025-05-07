@@ -1,7 +1,7 @@
 "use client";
 import { CompanyWhiteLogo, FooterBg, MainBackground } from "@/assets/images";
 import Image from "next/image";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Note from "./Texts/Note";
 import {
   ArrowIcon,
@@ -16,7 +16,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
 
 const socialMedia = [
   { icon: <Facebook className="w-6 h-6" />, href: "https://facebook.com" },
@@ -47,16 +46,6 @@ const LinksName = [
   },
 ];
 
-const scrollToFooter = () => {
-  const footerElement = document.getElementById("MainHeroSection");
-
-  if (footerElement) {
-    footerElement.scrollIntoView({
-      behavior: "smooth",
-    });
-  }
-};
- 
 const newsletterSchema = z.object({
   email: z.string().min(1, "Email is required").email("Invalid email format"),
 });
@@ -65,7 +54,23 @@ const Footer = () => {
   const router = useRouter();
   const pathName = usePathname();
   const emailInputRef = useRef(null);
-  
+
+  const [scrollButton, setScrollButton] = useState(false);
+  const scrollToFooter = () => {
+    const footerElement = document.getElementById("MainHeroSection");
+    setScrollButton(true);
+    setTimeout(() => {
+      setScrollButton(false);
+    }, 2000);
+    if (footerElement) {
+      setTimeout(() => {
+        footerElement.scrollIntoView({
+          behavior: "smooth",
+        });
+      }, 300);
+    }
+  };
+
   const {
     register,
     handleSubmit,
@@ -74,29 +79,29 @@ const Footer = () => {
   } = useForm({
     resolver: zodResolver(newsletterSchema),
   });
-  
+
   // Effect to enforce transparent background on the email input
   useEffect(() => {
     if (emailInputRef.current) {
       // Apply the transparent styles directly
       Object.assign(emailInputRef.current.style, {
-        backgroundColor: 'transparent !important',
-        background: 'transparent !important',
-        WebkitAppearance: 'none',
-        MozAppearance: 'none',
-        appearance: 'none',
-        color: 'white',
-        caretColor: 'white',
-        WebkitTextFillColor: 'white',
-        boxShadow: 'none !important',
-        outline: 'none !important',
+        backgroundColor: "transparent !important",
+        background: "transparent !important",
+        WebkitAppearance: "none",
+        MozAppearance: "none",
+        appearance: "none",
+        color: "white",
+        caretColor: "white",
+        WebkitTextFillColor: "white",
+        boxShadow: "none !important",
+        outline: "none !important",
       });
-      
+
       // Add a class to help with CSS specificity
-      emailInputRef.current.classList.add('transparent-input');
+      emailInputRef.current.classList.add("transparent-input");
     }
   }, []);
-  
+
   const handleScrollToServices = (e) => {
     if (pathName === "/") {
       const section = document.getElementById("our-services");
@@ -109,7 +114,7 @@ const Footer = () => {
   };
 
   const onSubmit = async (data) => {
-    console.log('the data that send',data)
+    console.log("the data that send", data);
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
@@ -119,7 +124,7 @@ const Footer = () => {
 
       const responseData = await res.json();
       if (res.ok) {
-        alert('Subscribed successfully');
+        alert("Subscribed successfully");
         reset();
       } else {
         alert(responseData.message || "Something went wrong.");
@@ -130,7 +135,10 @@ const Footer = () => {
   };
 
   return (
-    <div id="footerSection" className="relative w-full py-5 sm:py-7 md:py-10 lg:py-12 xl:py-20 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-12 z-[100] grid gap-[100px] overflow-hidden">
+    <div
+      id="footerSection"
+      className="relative w-full py-5 sm:py-7 md:py-10 lg:py-12 xl:py-20 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-12 z-[100] grid gap-[100px] overflow-hidden"
+    >
       {/* Important style tag to ensure email input stays transparent */}
       <style jsx global>{`
         .transparent-input {
@@ -145,13 +153,13 @@ const Footer = () => {
           box-shadow: none !important;
           outline: none !important;
         }
-        
+
         .transparent-input::placeholder {
           color: white !important;
           font-size: 20px !important;
           opacity: 0.8 !important;
         }
-        
+
         .transparent-input:-webkit-autofill,
         .transparent-input:-webkit-autofill:hover,
         .transparent-input:-webkit-autofill:focus,
@@ -162,18 +170,23 @@ const Footer = () => {
           background-color: transparent !important;
         }
       `}</style>
-      
+
       <Image
         width={1440}
         height={1440}
         alt="DarkBackground"
-        className="w-full h-full object-cover absolute top-0 left-0 -z-10"
+        className={`w-full h-full object-cover absolute top-0 left-0 -z-10`}
         src={MainBackground}
       />
 
-      <div onClick={scrollToFooter} className="z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center pt-2">
-          <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
-        </div>
+      <div
+        onClick={scrollToFooter}
+        className={`z-[50] absolute top-3 right-12 bg-[#CCFF001A] h-[52px] w-[28px] rounded-full flex items-start justify-center transition-all duration-300 ${
+          scrollButton ? "pt-2" : "pt-8"
+        }`}
+      >
+        <span className="w-[14px] h-[14px] rounded-full bg-primary block"></span>
+      </div>
       <div className="w-full 2xl:container flex flex-col gap-10 lg:gap-25 mx-auto">
         <div className="flex flex-col xl:flex-row w-full gap-2.5 justify-between">
           <div data-aos="fade-right" className="grid gap-8">
@@ -238,22 +251,24 @@ const Footer = () => {
                 // autoComplete="off"
                 // Add event handlers to enforce transparency even on focus/change
                 onFocus={(e) => {
-                  e.target.classList.add('transparent-input');
+                  e.target.classList.add("transparent-input");
                 }}
                 onChange={(e) => {
-                  e.target.classList.add('transparent-input');
+                  e.target.classList.add("transparent-input");
                   register("email").onChange(e);
                 }}
               />
-             
-              <button 
-                onClick={handleSubmit(onSubmit)} 
+
+              <button
+                onClick={handleSubmit(onSubmit)}
                 className="bg-primary text-black text-[16px] cursor-pointer px-5 font-medium rounded-full flex gap-1 Poppins items-center"
               >
                 SUBSCRIBE <ArrowIcon height="16" width="16" fill="#000000" />
               </button>
             </div>
-            {errors&& <p className="text-red-600 Poppins">{errors?.email?.message}</p>}
+            {errors && (
+              <p className="text-red-600 Poppins">{errors?.email?.message}</p>
+            )}
           </div>
         </div>
         <div
@@ -302,7 +317,6 @@ const Footer = () => {
 
 export default Footer;
 
-
 // "use client";
 // import { CompanyWhiteLogo, FooterBg, MainBackground } from "@/assets/images";
 // import Image from "next/image";
@@ -321,7 +335,6 @@ export default Footer;
 // import { z } from "zod";
 // import { useForm } from "react-hook-form";
 // import { zodResolver } from "@hookform/resolvers/zod";
-
 
 // const socialMedia = [
 //   { icon: <Facebook className="w-6 h-6" />, href: "https://facebook.com" },
@@ -354,14 +367,14 @@ export default Footer;
 
 // const scrollToFooter = () => {
 //   const footerElement = document.getElementById('MainHeroSection');
-  
+
 //   if (footerElement) {
-//     footerElement.scrollIntoView({ 
-//       behavior: 'smooth' 
+//     footerElement.scrollIntoView({
+//       behavior: 'smooth'
 //     });
 //   }
 // };
- 
+
 // const newsletterSchema = z.object({
 //   email: z.string().min(1, "Email is required").email("Invalid email format"),
 // });
@@ -377,7 +390,7 @@ export default Footer;
 //     box-shadow: none !important;
 //     color: white;
 //   }
-  
+
 //   input[type="email"]:focus,
 //   input[type="email"]:active,
 //   input[type="email"]:hover {
@@ -386,31 +399,31 @@ export default Footer;
 //     box-shadow: none !important;
 //     outline: none !important;
 //   }
-  
+
 //   /* For webkit browsers like Chrome, Safari */
 //   input[type="email"]::-webkit-input-placeholder {
 //     color: white;
 //     font-size: 20px;
 //   }
-  
+
 //   /* For Firefox */
 //   input[type="email"]::-moz-placeholder {
 //     color: white;
 //     font-size: 20px;
 //     opacity: 1;
 //   }
-  
+
 //   /* For IE/Edge */
 //   input[type="email"]:-ms-input-placeholder {
 //     color: white;
 //     font-size: 20px;
 //   }
-  
+
 //   input[type="email"]::placeholder {
 //     color: white;
 //     font-size: 20px;
 //   }
-  
+
 //   /* Force transparent background on autofill */
 //   input[type="email"]:-webkit-autofill,
 //   input[type="email"]:-webkit-autofill:hover,
@@ -422,8 +435,6 @@ export default Footer;
 //     background-color: transparent !important;
 //   }
 // `;
-
-
 
 // const Footer = () => {
 //   const router = useRouter();

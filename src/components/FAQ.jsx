@@ -66,7 +66,7 @@ const FAQ = () => {
           desc="Find Answers to Common Questions About Our Services"
           descColor="text-black"
         />
-        <div className="w-full h-auto flex flex-col xl:flex-row justify-between items-start gap-12">
+        <div className="w-full h-auto flex flex-col xl:flex-row justify-between gap-12">
           <div
             data-aos="fade-up"
             className="w-full xl:w-[778px] h-auto flex flex-col gap-2 md:gap-4 xl:gap-6"
@@ -85,7 +85,7 @@ const FAQ = () => {
               );
             })}
           </div>
-          <div className="flex-1 h-auto relative rounded-3xl p-8 flex flex-col gap-5 overflow-hidden">
+          <div className="flex-1 flex-grow relative rounded-3xl p-8 flex flex-col gap-5 overflow-hidden">
             <Image
               width={1440}
               height={1440}
@@ -103,7 +103,7 @@ const FAQ = () => {
                 text="If you have any more questions or need something clarified, feel free to reach out. We’d love to hear from you!"
               />
             </div>
-            <div className="w-full h-[320px] md:h-[429px] rounded-xl overflow-hidden flex justify-center items-center">
+            <div className="w-full h-full rounded-xl overflow-hidden flex justify-center items-center">
               <video
                 autoPlay
                 muted
