@@ -1,5 +1,6 @@
 import { connect } from "@/components/dbConfig/dbConfig";
 import Contact from "@/components/models/contact-us";
+import Newsletter from "@/components/models/newsletter";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -41,6 +42,8 @@ export async function POST(req,res) {
     //   return NextResponse.json({ success: false, message: "All fields are required!" }, { status: 400 });
     // }
 
+    if(newsLetterSub)NewLetterSubscription(newsLetterSub)
+
     const newMessage = new Contact({
       projectType,
       firstName,
@@ -74,6 +77,32 @@ export async function POST(req,res) {
       { status: 500 }
     );
   }
+}
+
+
+
+const NewLetterSubscription = async(email)=>{
+
+
+   try {
+         
+      
+          // Check if email already exists
+          const existingSubscriber = await Newsletter.findOne({ email });
+          if (existingSubscriber) {
+            return console.error("Already Subscribed! ")
+          }else{
+
+            
+            const newSubscriber = new Newsletter({ email });
+            await newSubscriber.save();
+            console.log('Successfully Subscribed!')
+          }
+          return 
+        } catch (error) {
+          console.error("Error subscribing:", error);
+          return 
+        }
 }
 
 // Function to send email notification to Admin
@@ -141,12 +170,12 @@ async function sendUserConfirmation({email, name}) {
       html: `
         <div style="width: auto padding: 20px; display: flex; justify-content: flex-center; align-items: center; overflow:hidden">
           <div style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);margin:0 auto">
-            <div style="background-color: #101EC5; padding: 20px; display: flex; align-items: center;">
+            <div style="background-color: #601FE9; padding: 20px; display: flex; align-items: center;">
               <img 
-                src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746183513/Voltic-Agency_ukk4fb.png"
+                src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746528589/Logo_mfbwsn.png"
             width="95"
             height="40"
-                alt="Voltic" 
+                alt="Design Tingle" 
                 style="margin-right: 10px;"
               />
               <p style="color: white; font-size: 18px; font-weight: bold; margin: 0;">Thank You for Reaching Out!</p>
@@ -155,7 +184,7 @@ async function sendUserConfirmation({email, name}) {
               <p>Hello ${name},</p>
               <p>Thank you for getting in touch with us! We have received your message and will get back to you as soon as possible. Our team is reviewing your inquiry, and we will do our best to respond within 48 hours.</p>
               <p>If your matter is urgent, feel free to reply to this email or contact us at 
-                <a href="https://www.voltic.agency/contact-us" style="color: #684FFF; text-decoration: none;">https://www.voltic.agency/contact-us</a> 
+                <a href="https://www.DesignTingle.com/contact-us" style="color: #684FFF; text-decoration: none;">https://www.DesignTingle.com/contact-us</a> 
                 or <span style="color: #684FFF;">+1 206 701 6598</span>.
               </p>
               <p>We appreciate your patience and look forward to assisting you!</p>
