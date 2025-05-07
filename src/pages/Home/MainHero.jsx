@@ -1,7 +1,7 @@
 'use client'
 
 import { SmallStarIcon } from "@/assets/icons";
-import { TextBg } from "@/assets/images";
+import { TextBg, Thumbnail2 } from "@/assets/images";
 import Image from "next/image";
 import React from "react";
 
@@ -28,6 +28,13 @@ const MainHero = () => {
           playsInline
           className="w-full h-full blur-sm object-cover"
         ></video>
+      </div>
+      <div className="absolute -z-22 top-0 left-0 w-full h-full">
+      <Image
+      src={Thumbnail2}
+      alt="this is background image of hero section"
+      objectFit="cover"
+      />
       </div>
       
       {/* Gradient overlay */}

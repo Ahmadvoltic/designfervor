@@ -27,6 +27,7 @@ export {default as AboutUs2} from "./AboutUs2.webp"
 export {default as AboutUs3} from "./AboutUs3.webp"
 export {default as OurWork1} from "./ourwork1Image.webp"
 export {default as TeamMember} from "./TeamMember.png"
+export {default as Thumbnail2} from "./Thumbnail.png"
 // Graphics Portfolios 
 export {default as GP1} from "./graphic_portfolios/1.webp"
 export {default as GP2} from "./graphic_portfolios/2.webp"
