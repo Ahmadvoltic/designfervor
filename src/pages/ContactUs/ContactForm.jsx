@@ -60,7 +60,7 @@ const ContactForm = () => {
     setValue,
     watch,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(zodSchema),
     defaultValues: {
@@ -243,7 +243,7 @@ const ContactForm = () => {
             type="submit"
             className="w-fit h-[52px] rounded-full border border-solid border-primary bg-primary flex justify-center items-center px-20 Poppins font-medium text-base text-black"
           >
-            Submit
+           {isSubmitting?<>Submitting...</>:<>Submit</>} 
           </button>
         </div>
       </form>
