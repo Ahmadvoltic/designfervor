@@ -14,6 +14,9 @@ const PrimaryHero = ({
   primaryVideo,
   addSection,
   primaryHeight = "h-auto",
+  setIsSubmitting,
+  setIsSubmitted,
+  setIsError
 }) => {
   return (
     <div
@@ -68,7 +71,7 @@ const PrimaryHero = ({
           </div>
         )}
         {addSection === "Pricing" && <PricingCards />}
-        {addSection === "Contact-Form" && <ContactForm />}
+        {addSection === "Contact-Form" && <ContactForm setIsSubmitted={setIsSubmitted} setIsSubmitting={setIsSubmitting} setIsError={setIsError} />}
         {addSection === "NotFound" && <NotFoundSection />}
       </div>
     </div>

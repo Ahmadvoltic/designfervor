@@ -15,6 +15,7 @@ import {
   UIUXPortfolios,
   MotionPortfolios,
 } from "./PortfolioArray";
+import { Star } from "@/assets/icons";
 
 function shuffleArray(array) {
   const shuffled = [...array]; // make a copy to avoid mutating the original
@@ -25,9 +26,8 @@ function shuffleArray(array) {
   return shuffled;
 }
 
-const OurPortfolio = ({servicesPortfolios}) => {
+const OurPortfolio = ({ servicesPortfolios }) => {
   const swiperRef = useRef(null);
-
 
   const goNext = () => {
     if (swiperRef.current) swiperRef.current.slideNext();
@@ -50,15 +50,16 @@ const OurPortfolio = ({servicesPortfolios}) => {
 
   const randomized = shuffleArray(portfolios);
 
-  const PortfolioArray = servicesPortfolios || randomized
-
-
+  const PortfolioArray = servicesPortfolios || randomized;
 
   return (
     <div
-      className="w-full h-auto overflow-hidden pt-25 flex flex-col gap-12"
+      className="w-full h-auto overflow-hidden pt-25 flex flex-col gap-12 relative"
       id="ourPortfolio-section"
     >
+      <div className="absolute top-10 -left-32 animate-[spin_8s_linear_infinite] -z-0 ">
+        <Star />
+      </div>
       <div className="px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 2xl:px-0 2xl:container 2xl:mx-auto">
         <SectionHeader
           title="OUR PORTFOLIO"
@@ -72,10 +73,11 @@ const OurPortfolio = ({servicesPortfolios}) => {
         className="ml-5 rounded-s-[36px] overflow-hidden"
       >
         <Swiper
-          modules={[Navigation, Autoplay]}
+          modules={[Autoplay]}
+          slidesPerView="auto"
           spaceBetween={0}
           autoplay={{
-            delay: 1500,
+            delay: 0,
             disableOnInteraction: true,
             pauseOnMouseEnter: true,
           }}
@@ -97,6 +99,11 @@ const OurPortfolio = ({servicesPortfolios}) => {
             swiperRef.current = swiper;
           }}
           loop={true}
+          speed={5000}
+          freeMode={true}
+          freeModeMomentum={false}
+          allowTouchMove={true} // disable manual swiping if you want pure marquee
+          className="my-marquee-slider"
         >
           {PortfolioArray.map((v, index) => (
             <SwiperSlide key={index}>
@@ -127,7 +134,8 @@ const OurPortfolio = ({servicesPortfolios}) => {
                 )}
                 <div className="size-25 rounded-bl-4xl bg-[linear-gradient(90deg,_#E52D27_0%,_#B31217_100%)] absolute top-0 right-0 -z-10 flex justify-center items-center">
                   <p className="font-semibold text-[45px] text-white Poppins">
-                    {index < 9 && "0"}{index+1}
+                    {index < 9 && "0"}
+                    {index + 1}
                   </p>
                 </div>
                 <div className="w-full h-auto p-4 absolute bottom-0 left-0">
@@ -153,24 +161,23 @@ const OurPortfolio = ({servicesPortfolios}) => {
         <div className="w-full h-auto flex flex-col gap-3">
           <p className="text-3xl text-white font-medium">{details?.title}</p>
           <div className="w-full h-[50vh] lg:h-[500px] flex bg-white/30 rounded-3xl justify-center items-center overflow-hidden">
-
-             {details?.imgSrc && (
-                  <Image
-                  src={details?.imgSrc}
-                  alt="Client Chart"
-                  className="w-full h-full object-cover"
-                />
-                )}
-                {details?.videoPath && (
-                  <video
-                    className="w-full h-full object-cover"
-                    autoPlay
-                    muted
-                    controls
-                    loop
-                    src={details?.videoPath}
-                  ></video>
-                )}
+            {details?.imgSrc && (
+              <Image
+                src={details?.imgSrc}
+                alt="Client Chart"
+                className="w-full h-full object-cover"
+              />
+            )}
+            {details?.videoPath && (
+              <video
+                className="w-full h-full object-cover"
+                autoPlay
+                muted
+                controls
+                loop
+                src={details?.videoPath}
+              ></video>
+            )}
           </div>
           <div className="w-full flex-grow bg-white/30 rounded-3xl p-3">
             <div className="w-fit mx-auto h-auto flex justify-center items-center gap-5">

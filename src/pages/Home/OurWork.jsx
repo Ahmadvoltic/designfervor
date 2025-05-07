@@ -1,3 +1,4 @@
+import { Star } from "@/assets/icons";
 import { OurWork1, OurWork2, OurWork3, OurworkBgStar } from "@/assets/images";
 import ArrowCircle from "@/components/Buttons/ArrowCircle";
 import SectionHeader from "@/components/SectionHeader";
@@ -40,13 +41,8 @@ const services = [
 const OurWork = () => {
   return (
     <div className="relative w-full  py-5 sm:py-7 md:py-10 lg:py-12 xl:py-25 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-20 2xl:px-0 overflow-hidden">
-      <div className="absolute top-0 right-0 -z-0 ">
-        <Image
-          src={OurworkBgStar || "this is background image"}
-          alt="background image"
-          width={200}
-          height={200}
-        />
+      <div className="absolute -top-10 -right-32 animate-[spin_8s_linear_infinite] -z-0 ">
+        <Star />
       </div>
 
       <div className="container mx-auto z-50 flex flex-col gap-12 xl:px-5 2xl:px-0">

@@ -268,7 +268,6 @@ export const TickIcon = () => {
   );
 };
 
-
 export const CloseIcon = ({
   width = "32",
   height = "32",
@@ -284,6 +283,23 @@ export const CloseIcon = ({
     >
       <path d="M6 6L18 18" stroke={stroke} strokeLinecap="round" />
       <path d="M18 6L6 18" stroke={stroke} strokeLinecap="round" />
+    </svg>
+  );
+};
+
+export const Star = () => {
+  return (
+    <svg
+      width="551"
+      height="551"
+      viewBox="0 0 551 551"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M19.378 433.153L0.507011 397.361C137.157 325.313 189.528 156.129 117.481 19.4787L117.428 19.3782L153.119 0.560137L153.172 0.660667C225.22 137.311 394.404 189.682 531.054 117.635L531.255 117.529L550.126 153.321C413.476 225.368 361.105 394.553 433.153 531.203L397.26 550.127C325.213 413.477 156.028 361.105 19.378 433.153Z"
+        fill="#CCFF00"
+      />
     </svg>
   );
 };

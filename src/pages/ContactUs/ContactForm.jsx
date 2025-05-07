@@ -1,8 +1,9 @@
 "use client";
 import { TickIcon } from "@/assets/icons";
+import Model from "@/components/Model/Model";
 import Note from "@/components/Texts/Note";
 import { zodResolver } from "@hookform/resolvers/zod";
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -13,17 +14,18 @@ const zodSchema = z.object({
   lastName: z.string().min(1, "Last Name is required"),
   email: z.string().min(1, "Email is required").email("Invalid email format"),
   companyName: z.string().min(1, "Company is required"),
-  phoneNumber: z.string()
+  phoneNumber: z
+    .string()
     .min(1, "Phone is required")
-    .refine((value) => /^\d+$/.test(value), { 
-      message: "Phone number must contain only digits" 
+    .refine((value) => /^\d+$/.test(value), {
+      message: "Phone number must contain only digits",
     }),
   projectDetails: z.string().min(1, "Project Details is required"),
   budget: z.string().min(1, "Budget is required"),
   newsLetterSub: z.boolean().default(false),
 });
 
-const ContactForm = () => {
+const ContactForm = ({ setIsSubmitting, setIsSubmitted, setIsError }) => {
   // Define project types
   const typesOfProjects = [
     { label: "UI/UX Design", value: "uiux-design" },
@@ -83,9 +85,9 @@ const ContactForm = () => {
 
   // Form submission handler
   const onSubmit = async (data) => {
-    const finalData = await data
+    const finalData = await data;
     console.log("Form data:", data);
-
+    setIsSubmitting(true);
     try {
       const res = await fetch("/api/contact-us", {
         method: "POST",
@@ -93,18 +95,21 @@ const ContactForm = () => {
         body: JSON.stringify(finalData),
       });
 
-
       const responseData = await res.json();
-      console.log("respone:",res)
+      console.log("respone:", res);
       if (res.ok) {
-        alert("Form Submitted Successfully!");
+        setIsSubmitting(false);
+        setIsSubmitted(true);
         reset(); // Reset form after successful submission
       } else {
-        alert(responseData.message || "Something went wrong.");
+        setIsSubmitted(false);
+        setIsSubmitting(false);
+        setIsError(true);
       }
     } catch (error) {
-      alert("Something went wrong. Please try again.");
-      console.error("Form submission error:", error);
+      setIsSubmitted(false);
+      setIsSubmitting(false);
+      setIsError(true);
     }
   };
 
@@ -126,7 +131,7 @@ const ContactForm = () => {
   // Handler for phone number input to allow only digits
   const handlePhoneNumberInput = (e) => {
     const value = e.target.value;
-    if (value === '' || /^\d+$/.test(value)) {
+    if (value === "" || /^\d+$/.test(value)) {
       setValue("phoneNumber", value, { shouldValidate: true });
     } else {
       e.preventDefault();
@@ -134,120 +139,141 @@ const ContactForm = () => {
   };
 
   return (
-    <div
-      data-aos="fade-up"
-      data-aos-delay="600"
-      className="container mx-auto h-auto rounded-[40px] backdrop-blur-[20px] border border-solid p-3 sm:p-12 border-[#FFFFFF1A]"
-    >
-      <form 
-        className="w-full lg:w-[744px] mx-auto h-auto flex flex-col gap-12"
-        onSubmit={handleSubmit(onSubmit)}
+    <>
+      <div
+        data-aos="fade-up"
+        data-aos-delay="600"
+        className="container mx-auto h-auto rounded-[40px] backdrop-blur-[20px] border border-solid p-3 sm:p-12 border-[#FFFFFF1A]"
       >
-        {/* Project Type */}
-        <div className="w-full h-auto flex flex-col gap-6">
-          <p className="font-medium text-center sm:text-left text-2xl text-white Poppins">
-            Project Type
-          </p>
-          <ul className="flex justify-center items-center flex-wrap gap-4">
-            {typesOfProjects.map((project, index) => (
-              <li
-                key={index}
-                onClick={() => handleProjectTypeChange(project.value)}
-                className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-sm sm:text-base ${
-                  watchProjectType === project.value
-                    ? "bg-primary text-black"
-                    : "text-white"
-                } transition-all duration-300 Poppins whitespace-nowrap`}
-              >
-                {project.label}
-              </li>
-            ))}
-          </ul>
-          {errors.projectType && (
-            <span className="text-red-500 text-sm">{errors.projectType.message}</span>
-          )}
-        </div>
-
-        {/* Input Fields */}
-        <div className="w-full h-auto flex flex-col gap-6">
-          {/* Map through input fields */}
-          {inputFields.map((field, index) => (
-            <div key={index} className="w-full h-auto flex flex-col gap-1">
-              <input
-                type={field.type}
-                autoComplete="off"
-                placeholder={field.placeholder}
-                {...register(field.name)}
-                onInput={field.name === "phoneNumber" ? handlePhoneNumberInput : undefined}
-                className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white bg-transparent Poppins text-white outline-none"
-              />
-              {errors[field.name] && (
-                <span className="text-red-500 text-sm pl-5">{errors[field.name].message}</span>
-              )}
-            </div>
-          ))}
-
-          {/* Project Details Textarea */}
-          <div className="w-full h-auto flex flex-col gap-1 relative">
-            <textarea
-              {...register("projectDetails")}
-              placeholder="Project Details"
-              className="w-full h-[245px] py-6 px-5 border border-solid border-primary rounded-[32px] placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white bg-transparent Poppins text-white resize-none outline-none"
-            />
-            {errors.projectDetails && (
-              <span className="text-red-500 text-sm pl-5">{errors.projectDetails.message}</span>
+        <form
+          className="w-full lg:w-[744px] mx-auto h-auto flex flex-col gap-12"
+          onSubmit={handleSubmit(onSubmit)}
+        >
+          {/* Project Type */}
+          <div className="w-full h-auto flex flex-col gap-6">
+            <p className="font-medium text-center sm:text-left text-2xl text-white Poppins">
+              Project Type
+            </p>
+            <ul className="flex justify-center items-center flex-wrap gap-4">
+              {typesOfProjects.map((project, index) => (
+                <li
+                  key={index}
+                  onClick={() => handleProjectTypeChange(project.value)}
+                  className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-sm sm:text-base ${
+                    watchProjectType === project.value
+                      ? "bg-primary text-black"
+                      : "text-white"
+                  } transition-all duration-300 Poppins whitespace-nowrap`}
+                >
+                  {project.label}
+                </li>
+              ))}
+            </ul>
+            {errors.projectType && (
+              <span className="text-red-500 text-sm">
+                {errors.projectType.message}
+              </span>
             )}
           </div>
-        </div>
 
-        {/* Budget */}
-        <div className="w-full h-auto flex flex-col gap-6">
-          <p className="font-medium text-2xl text-white Poppins">Budget</p>
-          <ul className="flex justify-center items-center flex-wrap gap-4">
-            {budgetList.map((budgetOption, index) => (
-              <li
-                key={index}
-                onClick={() => handleBudgetChange(budgetOption.value)}
-                className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-sm sm:text-base ${
-                  watchBudget === budgetOption.value
-                    ? "bg-primary text-black"
-                    : "text-white"
-                } transition-all duration-300 Poppins`}
-              >
-                {budgetOption.label}
-              </li>
+          {/* Input Fields */}
+          <div className="w-full h-auto flex flex-col gap-6">
+            {/* Map through input fields */}
+            {inputFields.map((field, index) => (
+              <div key={index} className="w-full h-auto flex flex-col gap-1">
+                <input
+                  type={field.type}
+                  autoComplete="off"
+                  placeholder={field.placeholder}
+                  {...register(field.name)}
+                  onInput={
+                    field.name === "phoneNumber"
+                      ? handlePhoneNumberInput
+                      : undefined
+                  }
+                  className="w-full h-[45px] sm:h-[59px] py-6 px-5 border border-solid border-primary rounded-full placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white bg-transparent Poppins text-white outline-none"
+                />
+                {errors[field.name] && (
+                  <span className="text-red-500 text-sm pl-5">
+                    {errors[field.name].message}
+                  </span>
+                )}
+              </div>
             ))}
-          </ul>
-          {errors.budget && (
-            <span className="text-red-500 text-sm">{errors.budget.message}</span>
-          )}
-        </div>
 
-        {/* Newsletter */}
-        <div
-          onClick={handleNewsletterChange}
-          className="w-full h-auto flex justify-start items-center gap-2.5 cursor-pointer"
-        >
-          {watchNewsLetterSub ? (
-            <TickIcon />
-          ) : (
-            <span className="size-5 rounded-full border border-solid border-primary" />
-          )}
-          <Note text="Sign up for our newsletter to stay in touch." additionalStyling={`Poppins`} />
-          <input type="checkbox" {...register("newsLetterSub")} className="hidden" />
-        </div>
+            {/* Project Details Textarea */}
+            <div className="w-full h-auto flex flex-col gap-1 relative">
+              <textarea
+                {...register("projectDetails")}
+                placeholder="Project Details"
+                className="w-full h-[245px] py-6 px-5 border border-solid border-primary rounded-[32px] placeholder:font-normal placeholder:text-sm placeholder:sm:text-base placeholder:text-white bg-transparent Poppins text-white resize-none outline-none"
+              />
+              {errors.projectDetails && (
+                <span className="text-red-500 text-sm pl-5">
+                  {errors.projectDetails.message}
+                </span>
+              )}
+            </div>
+          </div>
 
-        {/* Submit Button */}
-        <div className="w-full h-auto flex justify-center items-center">
-          <button 
-            type="submit"
-            className="w-fit h-[52px] rounded-full border border-solid border-primary bg-primary flex justify-center items-center px-20 Poppins font-medium text-base text-black"
+          {/* Budget */}
+          <div className="w-full h-auto flex flex-col gap-6">
+            <p className="font-medium text-2xl text-white Poppins">Budget</p>
+            <ul className="flex justify-center items-center flex-wrap gap-4">
+              {budgetList.map((budgetOption, index) => (
+                <li
+                  key={index}
+                  onClick={() => handleBudgetChange(budgetOption.value)}
+                  className={`w-fit h-[35px] cursor-pointer px-5 rounded-full border border-solid border-primary flex justify-center items-center font-medium text-sm sm:text-base ${
+                    watchBudget === budgetOption.value
+                      ? "bg-primary text-black"
+                      : "text-white"
+                  } transition-all duration-300 Poppins`}
+                >
+                  {budgetOption.label}
+                </li>
+              ))}
+            </ul>
+            {errors.budget && (
+              <span className="text-red-500 text-sm">
+                {errors.budget.message}
+              </span>
+            )}
+          </div>
+
+          {/* Newsletter */}
+          <div
+            onClick={handleNewsletterChange}
+            className="w-full h-auto flex justify-start items-center gap-2.5 cursor-pointer"
           >
-           {isSubmitting?<>Submitting...</>:<>Submit</>} 
-          </button>
-        </div>
-      </form>
-    </div>
+            {watchNewsLetterSub ? (
+              <TickIcon />
+            ) : (
+              <span className="size-5 rounded-full border border-solid border-primary" />
+            )}
+            <Note
+              text="Sign up for our newsletter to stay in touch."
+              additionalStyling={`Poppins`}
+            />
+            <input
+              type="checkbox"
+              {...register("newsLetterSub")}
+              className="hidden"
+            />
+          </div>
+
+          {/* Submit Button */}
+          <div className="w-full h-auto flex justify-center items-center">
+            <button
+              type="submit"
+              className="w-fit h-[52px] rounded-full border border-solid border-primary bg-primary flex justify-center items-center px-20 Poppins font-medium text-base text-black"
+            >
+              {isSubmitting ? <>Submitting...</> : <>Submit</>}
+            </button>
+          </div>
+        </form>
+      </div>
+    </>
   );
 };
 
