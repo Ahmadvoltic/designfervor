@@ -2,19 +2,20 @@ import React from "react";
 import { SmallStarIcon, Star } from "@/assets/Icons";
 
 const messages = [
-  " Cold Emailing",
-  " Lead Scrapping",
-  " Lead Verification",
-  " Compaign Management",
-  " Email Marketing",
-  " Cold Emailing",
-  " Lead Scrapping",
-  " Lead Verification",
-  " Compaign Management",
-  " Email Marketing",
-  " Lead Verification",
-  " Compaign Management",
-  " Email Marketing",
+  " Industry Experience",
+  " 24/7 avialability",
+  " Ui\UX Design",
+  " Graphic Design",
+  " Web design",
+  " motion Graphic",
+  " 3D Animation",
+  " Industry Experience",
+  " 24/7 avialability",
+  " Ui\UX Design",
+  " Graphic Design",
+  " Web design",
+  " motion Graphic",
+  " 3D Animation",
 ];
 
 const Marquee = () => {

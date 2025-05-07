@@ -105,8 +105,8 @@ const OurServices = () => {
           desc="Tailored Creative Solutions to Elevate Your Brand and Business"
         />
 
-        <div className="mt-16">
-          <div data-aos="fade-up" className="flex flex-col lg:flex-row justify-center gap-2">
+        <div className="mt-16 rounded-3xl overflow-hidden">
+          <div data-aos="fade-up" className="flex  flex-col lg:flex-row justify-center gap-2">
             {services.map((service, index) => {
               // Save refs for mobile scroll detection
               const setServiceRef = (el) => {
@@ -119,7 +119,7 @@ const OurServices = () => {
                   key={index}
                   onMouseEnter={() => !isMobile && setHoveredIndex(index)}
                   onClick={() => isMobile && setHoveredIndex(index)}
-                  className={`relative rounded-lg overflow-hidden transition-all duration-500 ease-in-out 
+                  className={`relative  overflow-hidden transition-all duration-500 ease-in-out 
                     ${
                       hoveredIndex === index
                         ? isMobile
@@ -145,12 +145,12 @@ const OurServices = () => {
                   <div
                     className={`absolute inset-0 ${
                       hoveredIndex === index && !isMobile ? "hidden" : "flex"
-                    } items-center justify-center`}
+                    }  items-center lg:items-end lg:-translate-y-[110px] justify-center`}
                   >
                     <h3
-                      className={`text-white text-2xl md:text-5xl font-medium tracking-wider ${
+                      className={`text-white lg:w-full text-start  text-2xl md:text-5xl font-medium tracking-wider ${
                         isMobile ? "lg:hidden" : "transform -rotate-90"
-                      } whitespace-nowrap z-10 absolute ${hoveredIndex === index ? "top-8 left-8":""}`}
+                      } whitespace-nowrap z-10 absolute lg:static ${hoveredIndex === index ? "top-8 left-8":""}`}
                     >
                       {service.title}
                     </h3>
@@ -168,7 +168,7 @@ const OurServices = () => {
                       >
                         {!isMobile && (
                           <h3
-                            className="text-white text-4xl  font-medium tracking-wider transform -rotate-90 whitespace-nowrap"
+                            className={`text-white text-4xl  font-medium tracking-wider transform -rotate-90 whitespace-nowrap`}
                             style={{ width: "35px" }}
                           >
                             {service.title}
@@ -180,12 +180,12 @@ const OurServices = () => {
                               {service.title}
                             </h3>
                           )}
-                          <p className="text-white lg:text-xl leading-relaxed max-w-md descOpacity">
+                          <p className="text-white Poppins lg:text-xl leading-relaxed max-w-md descOpacity">
                             {service.des}
                           </p>
                           <Link
                             href={service.Url}
-                            className="inline-flex items-center gap-1 w-fit text-white border border-primary rounded-full px-8 py-2 font-medium transition-colors duration-300"
+                            className="inline-flex  Poppins items-center gap-1 w-full justify-center h-[48px] text-white border border-primary rounded-full px-8 py-2 font-medium transition-colors duration-300"
                           >
                             View Detail
                             <ArrowIcon width="15" height="15" />
