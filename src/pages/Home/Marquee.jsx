@@ -1,5 +1,5 @@
 import React from "react";
-import { SmallStarIcon, Star } from "@/assets/Icons";
+import { SmallStarIcon } from "@/assets/icons";
 
 const messages = [
   " Industry Experience",

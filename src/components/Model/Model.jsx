@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Close } from "@/assets/Icons";
+import { Close } from "@/assets/icons";
 
 const Model = ({ showModel, setShowModel, children, isPopup = false }) => {
   useEffect(() => {
