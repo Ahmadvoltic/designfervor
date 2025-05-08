@@ -1,4 +1,10 @@
-import { PlanPhoneIcon, TickIcon } from "@/assets/icons";
+import {
+  EnterprisePlan1,
+  PlanPhoneIcon,
+  ProPlan1,
+  StarterPlan1,
+  TickIcon,
+} from "@/assets/icons";
 import {
   EnterprisePlan,
   PlanIcon,
@@ -18,7 +24,7 @@ const PricingCards = () => {
       subTitle: "Brand Starter",
       price: "1500",
       action: "buy",
-      image: StarterPlan,
+      image: <StarterPlan1  />,
       features: [
         "Web Design (upto 5 pages)",
         "Basic Branding & Logo",
@@ -31,7 +37,7 @@ const PricingCards = () => {
       subTitle: "Website Package (Most Popular)",
       price: "3500+",
       action: "buy",
-      image: ProPlan,
+      image: <ProPlan1  />,
       features: [
         "Web Design (upto 5 pages)",
         "Mobile App UI/UX (up to 10 screens)",
@@ -45,7 +51,7 @@ const PricingCards = () => {
       subTitle: "Brand + Website",
       price: "6500+",
       action: "contact",
-      image: EnterprisePlan,
+      image: <EnterprisePlan1  />,
       features: [
         "Custom Web & Mobile Design",
         "Full Branding System",
@@ -65,20 +71,23 @@ const PricingCards = () => {
             data-aos="fade-up"
             data-aos-delay={700 + i * 200}
             key={i}
-            className={`w-full rounded-3xl p-6 flex flex-col gap-12 border border-solid relative overflow-hidden border-[#FFFFFF1A]`}
+            className={`w-full  rounded-3xl p-6 flex flex-col gap-12 border border-solid relative overflow-hidden border-[#FFFFFF1A]`}
             // style={{
             //   borderImageSource:
             //     "radial-gradient(37.9% 100% at 50.09% 0%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%)",
             //   borderImageSlice: 1,
             // }}
           >
-            <Image
+            {/* <Image
               width={500}
               height={1100}
               alt={v.title}
               className="w-full h-full object-cover absolute top-0 right-0 -z-10"
               src={v.image}
-            />
+            /> */}
+            <div className="w-full h-full object-cover absolute top-0 right-0 -z-10">
+              {v.image}
+            </div>
             <div className="w-full h-auto flex justify-between gap-2.5">
               <div className="w-full h-auto flex flex-col gap-7 xl:gap-12">
                 <Image

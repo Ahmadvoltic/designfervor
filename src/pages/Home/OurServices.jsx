@@ -23,7 +23,7 @@ const services = [
     title: "WEB DESIGN",
     des: "Custom website development that combines stunning aesthetics with powerful functionality for optimal user experience.",
     Url: "/services/web-design",
-    videoUrl: "/videos/Web_Video.mp4",
+    videoUrl: "/videos/Web_Video2.mp4",
   },
   {
     title: "MOTION GRAPHIC",

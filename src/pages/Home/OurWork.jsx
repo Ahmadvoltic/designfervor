@@ -91,7 +91,7 @@ const services = [
   {
     id: 4,
     title: "Animations",
-    video: "/videos/AnimationWorkVideo.mp4",
+    video: "/videos/AnimationWorkVideo2.mp4",
     projectsCount: "1,000+",
     position: "right",
     assets: [
