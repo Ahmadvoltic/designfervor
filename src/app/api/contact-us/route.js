@@ -18,10 +18,8 @@ export async function GET() {
   }
 }
 
-export async function POST(req,res) {
+export async function POST(req, res) {
   try {
-    
-    
     await connect(); // Connect to the database
     const data = await req.json();
     const {
@@ -33,16 +31,15 @@ export async function POST(req,res) {
       phoneNumber,
       projectDetails,
       budget,
-      newsLetterSub
-    }
-    = data; // Parse request body
-    console.log("console body:",data)
+      newsLetterSub,
+    } = data; // Parse request body
+    console.log("console body:", data);
 
     // if (!name || !email || !phone || !message) {
     //   return NextResponse.json({ success: false, message: "All fields are required!" }, { status: 400 });
     // }
 
-    if(newsLetterSub)NewLetterSubscription(newsLetterSub)
+    if (newsLetterSub) NewLetterSubscription(newsLetterSub);
 
     const newMessage = new Contact({
       projectType,
@@ -53,14 +50,18 @@ export async function POST(req,res) {
       phoneNumber,
       projectDetails,
       budget,
-      newsLetterSub
-    }
-    );
+      newsLetterSub,
+    });
     await newMessage.save(); // Save message to database
 
     // Send Emails
-    await sendAdminNotification({name:firstName, email, phone:phoneNumber, message:projectDetails});
-    await sendUserConfirmation({email, name:firstName});
+    await sendAdminNotification({
+      name: firstName,
+      email,
+      phone: phoneNumber,
+      message: projectDetails,
+    });
+    await sendUserConfirmation({ email, name: firstName });
 
     return NextResponse.json(
       {
@@ -79,34 +80,26 @@ export async function POST(req,res) {
   }
 }
 
-
-
-const NewLetterSubscription = async(email)=>{
-
-
-   try {
-         
-      
-          // Check if email already exists
-          const existingSubscriber = await Newsletter.findOne({ email });
-          if (existingSubscriber) {
-            return console.error("Already Subscribed! ")
-          }else{
-
-            
-            const newSubscriber = new Newsletter({ email });
-            await newSubscriber.save();
-            console.log('Successfully Subscribed!')
-          }
-          return 
-        } catch (error) {
-          console.error("Error subscribing:", error);
-          return 
-        }
-}
+const NewLetterSubscription = async (email) => {
+  try {
+    // Check if email already exists
+    const existingSubscriber = await Newsletter.findOne({ email });
+    if (existingSubscriber) {
+      return console.error("Already Subscribed! ");
+    } else {
+      const newSubscriber = new Newsletter({ email });
+      await newSubscriber.save();
+      console.log("Successfully Subscribed!");
+    }
+    return;
+  } catch (error) {
+    console.error("Error subscribing:", error);
+    return;
+  }
+};
 
 // Function to send email notification to Admin
-async function sendAdminNotification({name, email, phone, message}) {
+async function sendAdminNotification({ name, email, phone, message }) {
   try {
     const transporter = nodemailer.createTransport({
       service: "Gmail",
@@ -123,15 +116,17 @@ async function sendAdminNotification({name, email, phone, message}) {
       html: `
        <div style="width: auto padding: 20px; display: flex; justify-content: flex-center; align-items: center; overflow:hidden">
           <div style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);margin:0 auto">
-            <div style="background-color: #101EC5; padding: 20px; display: flex; align-items: center;">
+            <div style="background-color: #ffffff; width:100%; padding: 20px; display: flex; align-items: center;jusitify-content:center;">
               <img 
-                src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746183513/Voltic-Agency_ukk4fb.png"
+                src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746528589/Logo_mfbwsn.png"
             width="95"
             height="40"
-                alt="Voltic" 
-                style="margin-right: 10px;"
+                alt="Design Tingle" 
+                style="margin:0 auto"
               />
-              <p style="color: white; font-size: 18px; font-weight: bold; margin: 0;">New Contact Form Submission</p>
+            </div>
+            <div style="text-align:center">
+              <p style="color: black; font-size: 18px; font-weight: bold; margin: 0;">New Contact Form Submission</p>
             </div>
             <div style="padding: 20px; color: black; font-size: 14px; text-align: left;">
               <p><strong>Name:</strong> ${name}</p>
@@ -153,7 +148,7 @@ async function sendAdminNotification({name, email, phone, message}) {
 }
 
 // Function to send a Thank You email to the User
-async function sendUserConfirmation({email, name}) {
+async function sendUserConfirmation({ email, name }) {
   try {
     const transporter = nodemailer.createTransport({
       service: "Gmail",
@@ -170,15 +165,17 @@ async function sendUserConfirmation({email, name}) {
       html: `
         <div style="width: auto padding: 20px; display: flex; justify-content: flex-center; align-items: center; overflow:hidden">
           <div style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);margin:0 auto">
-            <div style="background-color: #601FE9; padding: 20px; display: flex; align-items: center;">
+            <div style="background-color: #ffffff; width:100%; padding: 20px; display: flex; align-items: center;jusitify-content:center;">
               <img 
                 src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746528589/Logo_mfbwsn.png"
             width="95"
             height="40"
                 alt="Design Tingle" 
-                style="margin-right: 10px;"
+                style="margin:0 auto"
               />
-              <p style="color: white; font-size: 18px; font-weight: bold; margin: 0;">Thank You for Reaching Out!</p>
+            </div>
+            <div style="text-align:center">
+              <p style="color: black; font-size: 18px; font-weight: bold; margin: 0;">Thank You for Reaching Out!</p>
             </div>
             <div style="padding: 20px; color: black; font-size: 14px; text-align: left;">
               <p>Hello ${name},</p>
@@ -189,7 +186,7 @@ async function sendUserConfirmation({email, name}) {
               </p>
               <p>We appreciate your patience and look forward to assisting you!</p>
               <p><strong>Best regards,</strong></p>
-              <p>Design Tingle Team</p>
+              <p>Design Tingle's Team</p>
             </div>
           </div>
         </div>

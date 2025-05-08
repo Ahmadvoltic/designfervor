@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { CloseIcon } from "@/assets/Icons";
+import { Close } from "@/assets/Icons";
 
 const Model = ({ showModel, setShowModel, children, isPopup = false }) => {
   useEffect(() => {
@@ -48,9 +48,9 @@ const Model = ({ showModel, setShowModel, children, isPopup = false }) => {
     >
       <section
         onClick={(e) => e.stopPropagation()}
-        className={`bg-[#00000033] backdrop-blur-[300px] ${
-          !isPopup && "p-7"
-        } rounded-[40px] relative ${
+        className={`bg-[#00000066] border-[3px] border-solid border-primary backdrop-blur-[300px] ${
+          !isPopup && "p-6"
+        } rounded-[36px] relative ${
           aniStatus
             ? isPopup
               ? "popupAniOff"
@@ -63,9 +63,9 @@ const Model = ({ showModel, setShowModel, children, isPopup = false }) => {
         {!isPopup && (
           <span
             onClick={() => ClosePopup()}
-            className="absolute top-7 right-7 rounded-full flex justify-center items-center bg-primaryColor hover:bg-opacity-90 size-8 cursor-pointer text-sm font-bold text-white z-20"
+            className="absolute -top-10 right-0 rounded-full flex justify-center items-center bg-[#00000066] border-[2px] border-solid border-primary hover:bg-opacity-90 size-8 cursor-pointer text-sm font-bold text-white z-20"
           >
-            <CloseIcon />
+            <Close />
           </span>
         )}
         {children}

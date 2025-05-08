@@ -9,6 +9,7 @@ const SecondaryButton = ({
   dataAos,
   dataAosDelay,
   goto, 
+  largerHeight
 }) => {
   const router = useRouter()
   return (
@@ -16,7 +17,7 @@ const SecondaryButton = ({
       onClick={()=>router.push(goto)}
       data-aos={dataAos}
       data-aos-delay={dataAosDelay}
-      className={`${width} h-12 rounded-full flex justify-center items-center gap-1 border-2 border-solid border-primary cursor-pointer`}
+      className={`${width} h-12 ${largerHeight} rounded-full flex justify-center items-center gap-1 border-2 border-solid border-primary cursor-pointer`}
     >
       <p className={`font-medium text-base ${textColor} Poppins`}>
         {buttonText}

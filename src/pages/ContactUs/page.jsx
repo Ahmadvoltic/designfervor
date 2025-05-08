@@ -35,6 +35,7 @@ const ContactUs = () => {
         primaryText="CONTACT US"
         primaryDesc="We’re here to help! Whether you have questions, need support, or want to collaborate, don’t hesitate to reach out. Our team is ready to assist and provide the solutions you need."
         addSection="Contact-Form"
+        needButton={false}
         setIsSubmitting={setIsSubmitting}
         setIsSubmitted={setIsSubmitted}
         setIsError={setIsError}

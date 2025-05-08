@@ -112,7 +112,7 @@ const FAQ = () => {
                 src={FAQ_Video}
               ></video>
             </div>
-            <SecondaryButton goto={`/contact-us`} dataAos={`fade-up`} buttonText="Contact Us" />
+            <SecondaryButton largerHeight={`2xl:h-15`} goto={`/contact-us`} dataAos={`fade-up`} buttonText="Contact Us" />
           </div>
         </div>
       </div>

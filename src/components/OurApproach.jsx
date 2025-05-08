@@ -20,7 +20,7 @@ const OurApproach = () => {
       desc:"Creative designs should balance originality with user expectations for optimal results."
     },
     {
-      heading:"Comprehensive User Testing",
+      heading:"User Testing Insights",
       desc:"Effective design requires meeting user expectations to foster satisfaction and long-term loyalty."
     },
   ]

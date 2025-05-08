@@ -16,7 +16,8 @@ const PrimaryHero = ({
   primaryHeight = "h-auto",
   setIsSubmitting,
   setIsSubmitted,
-  setIsError
+  setIsError,
+  needButton=true
 }) => {
   return (
     <div
@@ -51,11 +52,13 @@ const PrimaryHero = ({
               text={primaryDesc}
               additionalStyling="text-center"
             />
-            <PrimaryButton
-              dataAos={`fade-up`}
-              dataAosDelay={400}
-              buttonText="Let's Talk About Your Project"
-            />
+            {needButton && (
+              <PrimaryButton
+                dataAos={`fade-up`}
+                dataAosDelay={400}
+                buttonText="Let's Talk About Your Project"
+              />
+            )}
           </div>
         )}
 
@@ -71,7 +74,13 @@ const PrimaryHero = ({
           </div>
         )}
         {addSection === "Pricing" && <PricingCards />}
-        {addSection === "Contact-Form" && <ContactForm setIsSubmitted={setIsSubmitted} setIsSubmitting={setIsSubmitting} setIsError={setIsError} />}
+        {addSection === "Contact-Form" && (
+          <ContactForm
+            setIsSubmitted={setIsSubmitted}
+            setIsSubmitting={setIsSubmitting}
+            setIsError={setIsError}
+          />
+        )}
         {addSection === "NotFound" && <NotFoundSection />}
       </div>
     </div>

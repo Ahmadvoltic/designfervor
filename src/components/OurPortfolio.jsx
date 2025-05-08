@@ -140,14 +140,19 @@ const OurPortfolio = ({ servicesPortfolios }) => {
                 </div>
                 <div className="w-full h-auto p-4 absolute bottom-0 left-0">
                   <div className="w-full h-auto py-6 bg-[#11111199] backdrop-blur-[10px] flex flex-col gap-5 justify-center items-center rounded-[20px]">
-                    <SubTitle
+                    {/* <SubTitle
                       textSize="[28px]"
                       text={v.title}
                       textColor="text-white"
-                    />
+                    /> */}
                     <div className="w-fit h-auto flex justify-center items-center gap-5">
                       <span className="w-[30px] border border-solid border-white" />
-                      <Description textColor="text-white" text={v.subTitle} />
+                      {/* <Description textColor="text-white" text={v.subTitle} /> */}
+                      <SubTitle
+                      textSize="[28px]"
+                      text={v.subTitle}
+                      textColor="text-white"
+                    />
                       <span className="w-[30px] border border-solid border-white" />
                     </div>
                   </div>
@@ -158,9 +163,9 @@ const OurPortfolio = ({ servicesPortfolios }) => {
         </Swiper>
       </div>
       <Model showModel={viewDetail} setShowModel={setViewDetail}>
-        <div className="w-full h-auto flex flex-col gap-3">
-          <p className="text-3xl text-white font-medium">{details?.title}</p>
-          <div className="w-full h-[50vh] lg:h-[500px] flex bg-white/30 rounded-3xl justify-center items-center overflow-hidden">
+        <div className="w-full h-[824px] flex flex-col gap-3">
+          {/* <p className="text-3xl text-white font-medium">{details?.title}</p> */}
+          <div className="w-full flex-grow flex bg-white/30 rounded-[20px] justify-center items-center overflow-hidden">
             {details?.imgSrc && (
               <Image
                 src={details?.imgSrc}
@@ -179,7 +184,7 @@ const OurPortfolio = ({ servicesPortfolios }) => {
               ></video>
             )}
           </div>
-          <div className="w-full flex-grow bg-white/30 rounded-3xl p-3">
+          <div className="w-full h-auto bg-white/30 rounded-3xl p-3">
             <div className="w-fit mx-auto h-auto flex justify-center items-center gap-5">
               <span className="w-[30px] border border-solid border-white" />
               <Description textColor="text-white" text={details?.subTitle} />
