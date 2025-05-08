@@ -62,7 +62,7 @@ const SpecificService = () => {
           primarySection: {
             title: "Web Design",
           desc: "We develop responsive, user-friendly websites that align with your brand’s goals, ensuring both beauty and functionality for an exceptional online presence.",
-          videoSrc: "/videos/Web_Video.mp4",
+          videoSrc: "/videos/Web_Video2.mp4",
         },
         portfolios:WebPortfolios,
         imageWithTextSection: {
