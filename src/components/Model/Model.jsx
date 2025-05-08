@@ -48,8 +48,8 @@ const Model = ({ showModel, setShowModel, children, isPopup = false }) => {
     >
       <section
         onClick={(e) => e.stopPropagation()}
-        className={`bg-[#00000066] border-[3px] border-solid border-primary backdrop-blur-[300px] ${
-          !isPopup && "p-6"
+        className={`bg-[#00000066] backdrop-blur-[300px] ${
+          !isPopup && "p-6 border-[3px] border-solid border-primary"
         } rounded-[36px] relative ${
           aniStatus
             ? isPopup

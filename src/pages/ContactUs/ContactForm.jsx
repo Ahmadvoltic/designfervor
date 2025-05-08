@@ -60,7 +60,7 @@ const FloatingLabelInput = ({
           htmlFor={name}
           className={`absolute transition-all duration-300 pointer-events-none Poppins
             ${isActive 
-              ? "-top-2 left-5 text-xs text-primary px-2 bg-[#030014]" 
+              ? "-top-2 left-5 text-xs text-primary px-2 bg-[#0E0E0E]" 
               : "top-1/2 left-0 w-full px-5 transform -translate-y-1/2 text-sm sm:text-base text-white "
             }`}
         >
@@ -104,7 +104,7 @@ const FloatingLabelTextarea = ({
           htmlFor={name}
           className={`absolute transition-all duration-300 pointer-events-none Poppins
             ${isActive 
-              ? "-top-2 left-5 text-xs text-primary px-2 bg-black" 
+              ? "-top-2 left-5 text-xs text-primary px-2 bg-[#0E0E0E]" 
               : "top-6 left-0 w-full px-5 text-sm sm:text-base text-white "
             }`}
         >
@@ -346,7 +346,7 @@ const ContactForm = ({ setIsSubmitting, setIsSubmitted, setIsError }) => {
           <div className="w-full h-auto flex justify-center items-center">
             <button
               type="submit"
-              className="w-fit h-[52px] rounded-full border border-solid border-primary bg-primary flex justify-center items-center px-20 Poppins font-medium text-base text-black"
+              className="w-fit h-[52px] cursor-pointer rounded-full border border-solid border-primary bg-primary flex justify-center items-center px-20 Poppins font-medium text-base text-black"
             >
               {formIsSubmitting ? <>Submitting...</> : <>Submit</>}
             </button>

@@ -56,7 +56,7 @@ export const WebPortfolios = [
        id: "05",
        title: "MOBILE DESIGNS",
        subTitle: "Web Design",
-       videoPath: "/videos/web_portfolios/1.mp4"
+       videoPath: "/videos/Web_Video2.mp4"
      },    
      {
        id: "06",
@@ -217,7 +217,7 @@ export const AnimationPortfolios = [
       id: "05",
       title: "MOBILE DESIGNS",
       subTitle: "3D Animation",
-      videoPath: "/videos/animation_portfolios/5.mp4"
+      videoPath: "/videos/AnimationWorkVideo2.mp4"
     },    
     {
       id: "06",

@@ -21,8 +21,8 @@ const PrimaryHero = ({
 }) => {
   return (
     <div
-      // data-aos="zoom-out-down"
       className={`w-full ${primaryHeight} overflow-hidden paddingAni`}
+      id="MainPrimarySection"
     >
       <div
         className={`w-full ${primaryHeight} rounded-[36px] flex flex-col items-center p-5 sm:p-12 pt-[60px] gap-[60px] relative overflow-hidden`}

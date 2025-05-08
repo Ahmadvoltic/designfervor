@@ -59,6 +59,7 @@ const Footer = () => {
   const [scrollButton, setScrollButton] = useState(false);
   const scrollToFooter = () => {
     const footerElement = document.getElementById("MainHeroSection");
+    const footerElement2 = document.getElementById("MainPrimarySection");
     setScrollButton(true);
     setTimeout(() => {
       setScrollButton(false);
@@ -66,6 +67,13 @@ const Footer = () => {
     if (footerElement) {
       setTimeout(() => {
         footerElement.scrollIntoView({
+          behavior: "smooth",
+        });
+      }, 300);
+    }
+    if (footerElement2) {
+      setTimeout(() => {
+        footerElement2.scrollIntoView({
           behavior: "smooth",
         });
       }, 300);
