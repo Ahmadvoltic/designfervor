@@ -8,6 +8,27 @@
   --font-montserrat-subrayada: 'Montserrat Subrayada', sans-serif;
 }
 
+/* Chrome, Edge, and Safari */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ccff00;
+  border-radius: 10px;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: 14px;
+  scrollbar-color: #ccff00 #000000;
+}
+
+
 body {
   font-family: var(--font-Orbitron);
 }

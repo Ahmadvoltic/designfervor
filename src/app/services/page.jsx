@@ -1,12 +1,3 @@
-import React from 'react'
-import Services from '@/pages/Services/page'
-
-const ServicesPage = () => {
-  return (
-    <>
-      <Services />
-    </>
-  )
-}
-
+import { redirect } from 'next/navigation';
+const ServicesPage = () => {redirect("/#our-services")}
 export default ServicesPage
