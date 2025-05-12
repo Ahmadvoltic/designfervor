@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import SectionHeader from "./SectionHeader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css"; // core Swiper
@@ -53,7 +53,13 @@ const OurPortfolio = ({ servicesPortfolios }) => {
   const [viewDetail, setViewDetail] = useState(false);
   const [details, setDetails] = useState();
 
-  const randomized = shuffleArray(portfolios);
+  const randomized = useMemo(()=>{
+    
+    
+    return shuffleArray(portfolios);
+  
+  
+  },[]) 
 
   const PortfolioArray = servicesPortfolios || randomized;
 
