@@ -7,6 +7,11 @@ import { MainBackground } from "@/assets/images";
 import Question from "./Texts/Question";
 import Description from "./Texts/Description";
 import SecondaryButton from "./Buttons/SecondaryButton";
+import dynamic from "next/dynamic";
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
+  ssr: false
+});
 
 const FAQ = () => {
 
@@ -92,6 +97,8 @@ const FAQ = () => {
               alt="DarkBackground"
               className="w-full h-full object-cover absolute top-0 left-0 -z-10"
               src={MainBackground}
+                priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
             />
             <div
               data-aos="fade-down"
@@ -104,13 +111,16 @@ const FAQ = () => {
               />
             </div>
             <div className="w-full h-full rounded-xl overflow-hidden flex justify-center items-center">
-              <video
+
+              <VideoPlayer src={FAQ_Video} />
+              {/* <video
                 autoPlay
                 muted
                 loop
                 className="w-full h-full object-cover"
+               preload="auto"
                 src={FAQ_Video}
-              ></video>
+              ></video> */}
             </div>
             <SecondaryButton largerHeight={`2xl:h-15`} goto={`/contact-us`} dataAos={`fade-up`} buttonText="Contact Us" />
           </div>

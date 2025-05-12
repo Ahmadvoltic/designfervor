@@ -18,6 +18,8 @@ const WhyChooseUs = () => {
               alt="Team Member"
               className="w-full h-full object-contain"
               src={TeamMember}
+                priority={false} 
+  loading="lazy"
             />
             <p className="font-semibold text-sm leading-5 text-white uppercase absolute z-30 bottom-[30px] left-2.5">
               Fahad Nakash

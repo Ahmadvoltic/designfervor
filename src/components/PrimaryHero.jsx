@@ -1,3 +1,4 @@
+'use client'
 import { MainBackground } from "@/assets/images";
 import Image from "next/image";
 import React from "react";
@@ -7,6 +8,12 @@ import PrimaryButton from "./Buttons/PrimaryButton";
 import PricingCards from "@/pages/Pricing/PricingCards";
 import ContactForm from "@/pages/ContactUs/ContactForm";
 import NotFoundSection from "@/pages/NotFound/NotFoundSection";
+import dynamic from "next/dynamic";
+
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
+  ssr: false
+});
 
 const PrimaryHero = ({
   primaryText,
@@ -34,6 +41,8 @@ const PrimaryHero = ({
           alt="DarkBackground"
           className="w-full h-full object-cover absolute top-0 left-0 -z-10"
           src={MainBackground}
+            priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
         />
 
         {primaryText && primaryDesc && (
@@ -64,13 +73,16 @@ const PrimaryHero = ({
 
         {primaryVideo && (
           <div className="w-full sm:h-[30vh] md:h-[50vh] xl:h-[900px] rounded-[36px] flex justify-center items-center overflow-hidden">
-            <video
+
+            <VideoPlayer additionalStyling={"w-full h-full object-cover"} src={primaryVideo}  />
+            {/* <video
               src={primaryVideo}
               autoPlay
               muted
               loop
+              preload="auto"
               className="w-full h-full object-cover"
-            ></video>
+            ></video> */}
           </div>
         )}
         {addSection === "Pricing" && <PricingCards />}

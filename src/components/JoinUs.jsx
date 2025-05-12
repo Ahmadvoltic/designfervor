@@ -12,6 +12,7 @@ const JoinUs = () => {
         loop
         muted
         className="absolute top-0 left-0 w-full h-full object-cover -z-20"
+        preload="auto"
         src={JoinUs_Video}
       ></video>
       <div className="w-full h-full bg-[#FFFFFF66] backdrop-blur-[10px] absolute top-0 left-0 -z-10" />

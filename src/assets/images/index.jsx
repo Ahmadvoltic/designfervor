@@ -1,6 +1,6 @@
 export {default as TextBackground} from "./TextBackground.webp"
 export {default as Logo} from "./Logo.png"
-export {default as MainBackground} from "./MainBackground.png"
+export {default as MainBackground} from "./MainBackground.svg"
 export {default as Mobile1} from "./Mobile1.webp"
 export {default as UIUX_Image} from "./Mobile1.webp"
 export {default as Portfolio1} from "./Portfolio1.webp"
@@ -62,3 +62,4 @@ export {default as LP7} from "./logo_portfolios/L7.webp"
 export {default as LP8} from "./logo_portfolios/L9.webp"
 // Motion Portfolios
 export {default as MP1} from "./motion_portfolios/1.gif"
+// export {default as MainBackground2} from "./MainBackground2.svg"

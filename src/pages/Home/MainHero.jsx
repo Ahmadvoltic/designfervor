@@ -2,8 +2,13 @@
 
 import { SmallStarIcon } from "@/assets/icons";
 import { TextBg, Thumbnail2 } from "@/assets/images";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import React, { useState } from "react";
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
+  ssr: false
+});
 
 const MainHero = () => {
 
@@ -27,20 +32,24 @@ const MainHero = () => {
     <div id="MainHeroSection" className="w-full md:min-h-screen relative flex items-center justify-center py-20 overflow-hidden">
       {/* Background Video */}
       <div className="absolute -z-20 top-0 left-0 w-full h-full">
-        <video 
+
+        <VideoPlayer additionalStyling={"w-full h-full blur-sm object-cover"}  src="/videos/MainVideo.mp4" />
+        {/* <video 
           src="/videos/MainVideo.mp4"
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
           className="w-full h-full blur-sm object-cover"
-        ></video>
+        ></video> */}
       </div>
       <div className="absolute -z-22 top-0 left-0 w-full h-full">
       <Image
       src={Thumbnail2}
       alt="this is background image of hero section"
-      objectFit="cover"
+      objectFit="cover" 
+       priority={true}
       />
       </div>
       
@@ -95,6 +104,8 @@ const MainHero = () => {
                   alt="background text image"
                   fill
                   className="object-cover heroImageAni"
+                    priority={false} 
+  loading="lazy"
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span data-aos="fade-down" data-aos-delay="1600" className="text-white text-[36px] sm:text-[45px] md:text-[60px] lg:text-[80px] xl:text-[100px] leading-[1.1]">

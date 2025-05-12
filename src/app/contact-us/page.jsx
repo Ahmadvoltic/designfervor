@@ -1,5 +1,6 @@
+import dynamic from 'next/dynamic';
 import React from 'react'
-import ContactUs from '@/pages/ContactUs/page'
+const ContactUs  = dynamic(()=>import('@/pages/ContactUs/page'),{ssr:true})
 
 export const metadata = {
   title: "Contact us - Design Tingle",

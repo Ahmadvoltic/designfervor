@@ -1,0 +1,45 @@
+<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_370_1756)">
+<path d="M1440 0H0V1024H1440V0Z" fill="#0D0D0D"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 145 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 291 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 437 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 583 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 729 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 875 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1021 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1167 1024)" fill="#151515"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1313 1024)" fill="#151515"/>
+<rect width="1440" height="1" transform="translate(0 145)" fill="#151515"/>
+<rect width="1440" height="1" transform="translate(0 291.6)" fill="#151515"/>
+<rect width="1440" height="1" transform="translate(0 438.199)" fill="#151515"/>
+<rect width="1440" height="1" transform="translate(0 584.801)" fill="#151515"/>
+<rect width="1440" height="1" transform="translate(0 731.4)" fill="#151515"/>
+<rect width="1440" height="1" transform="translate(0 878)" fill="#151515"/>
+<g opacity="0.1">
+<g filter="url(#filter0_f_370_1756)">
+<path d="M1235.13 613.296C1450.05 613.296 1624.27 439.068 1624.27 224.148C1624.27 9.22751 1450.05 -165 1235.13 -165C1020.21 -165 845.979 9.22751 845.979 224.148C845.979 439.068 1020.21 613.296 1235.13 613.296Z" fill="#4DFA36" fill-opacity="0.25"/>
+</g>
+</g>
+<g opacity="0.1">
+<g filter="url(#filter1_f_370_1756)">
+<path d="M204.148 1188.63C419.068 1188.63 593.296 1014.4 593.296 799.478C593.296 584.558 419.068 410.33 204.148 410.33C-10.7725 410.33 -185 584.558 -185 799.478C-185 1014.4 -10.7725 1188.63 204.148 1188.63Z" fill="#4DFA36" fill-opacity="0.25"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_370_1756" x="595.979" y="-415" width="1278.3" height="1278.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="125" result="effect1_foregroundBlur_370_1756"/>
+</filter>
+<filter id="filter1_f_370_1756" x="-435" y="160.33" width="1278.3" height="1278.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="125" result="effect1_foregroundBlur_370_1756"/>
+</filter>
+<clipPath id="clip0_370_1756">
+<rect width="1440" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>

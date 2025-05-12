@@ -1,11 +1,7 @@
 "use client";
 import React from "react";
 import { useParams } from "next/navigation";
-import PrimaryHero from "@/components/PrimaryHero";
-import ImageWithText from "@/components/ImageWithText";
-import OurApproach from "@/components/OurApproach";
-import OurPortfolio from "@/components/OurPortfolio";
-import GlobalSection from "@/components/GlobalSection";
+
 import {
   Graphics_Image,
   Motion_Image,
@@ -13,6 +9,15 @@ import {
   UIUX_Image,
 } from "@/assets/images";
 import { AnimationPortfolios, GraphicsPortfolios, MotionPortfolios, UIUXPortfolios, WebPortfolios } from "@/components/PortfolioArray";
+import dynamic from "next/dynamic";
+
+
+const PrimaryHero = dynamic(()=>import('@/components/PrimaryHero'),{ssr:true})
+const ImageWithText = dynamic(()=>import('@/components/ImageWithText'),{ssr:true})
+const OurApproach = dynamic(()=>import('@/components/OurApproach'),{ssr:true})
+const OurPortfolio = dynamic(()=>import('@/components/OurPortfolio'),{ssr:true})
+const GlobalSection = dynamic(()=>import('@/components/GlobalSection'),{ssr:true})
+
 
 let Details = "";
 

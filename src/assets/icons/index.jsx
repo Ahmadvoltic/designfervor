@@ -420,3 +420,79 @@ export const EnterprisePlan1 = ({width,height}) => {
 
   );
 };
+
+export const BgBoxImage = ({width,height}) => {
+  return (
+
+
+
+<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_351_17589)">
+<path d="M1433 0H-7V1024H1433V0Z" fill="#0D0D0D"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 0 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 102.785 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 205.572 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 308.357 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 411.143 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 513.928 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 616.715 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 719.5 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 822.285 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 925.072 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1027.86 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1130.64 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1233.43 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1336.21 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1024" height="1" transform="matrix(0 -1 1 0 1439 1024)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 93)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 186)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 279)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 372)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 465)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 558)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 651)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 744)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 837)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 930)" fill="#E2E2E2" fill-opacity="0.4"/>
+<rect width="1440" height="1" transform="translate(0 1023)" fill="#E2E2E2" fill-opacity="0.4"/>
+<g filter="url(#filter0_f_351_17589)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1930 1442H-489V-415H1930V1442ZM721 62C369.747 62 85 264.367 85 514C85 763.633 369.747 966 721 966C1072.25 966 1357 763.633 1357 514C1357 264.367 1072.25 62 721 62Z" fill="#0D0D0D"/>
+</g>
+<g opacity="0.1">
+<g filter="url(#filter1_f_351_17589)">
+<path d="M1228.13 621.874C1443.05 621.874 1617.27 447.647 1617.27 232.726C1617.27 17.8056 1443.05 -156.422 1228.13 -156.422C1013.21 -156.422 838.979 17.8056 838.979 232.726C838.979 447.647 1013.21 621.874 1228.13 621.874Z" fill="#4DFA36" fill-opacity="0.2"/>
+</g>
+</g>
+<g opacity="0.1">
+<g filter="url(#filter2_f_351_17589)">
+<path d="M197.148 1197.2C412.068 1197.2 586.296 1022.98 586.296 808.056C586.296 593.136 412.068 418.908 197.148 418.908C-17.7725 418.908 -192 593.136 -192 808.056C-192 1022.98 -17.7725 1197.2 197.148 1197.2Z" fill="#4DFA36" fill-opacity="0.2"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_351_17589" x="-589" y="-515" width="2619" height="2057" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="25" result="effect1_foregroundBlur_351_17589"/>
+</filter>
+<filter id="filter1_f_351_17589" x="588.979" y="-406.422" width="1278.3" height="1278.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="125" result="effect1_foregroundBlur_351_17589"/>
+</filter>
+<filter id="filter2_f_351_17589" x="-442" y="168.908" width="1278.3" height="1278.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="125" result="effect1_foregroundBlur_351_17589"/>
+</filter>
+<clipPath id="clip0_351_17589">
+<rect width="1440" height="1024" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+
+
+
+  );
+};

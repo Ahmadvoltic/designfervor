@@ -152,6 +152,8 @@ const Navbar = () => {
             alt="Tingle_Logo"
             className="w-full h-full object-contain"
             src={Logo}
+              priority={true} // Set to true only for above-the-fold images
+
           />
         </div>
         {/* Meeting Button */}

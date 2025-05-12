@@ -34,6 +34,8 @@ const OurApproach = () => {
           alt="DarkBackground"
           className="w-full h-full object-cover absolute top-0 left-0 -z-10"
           src={MainBackground}
+            priority={true} // Set to true only for above-the-fold images
+ 
         />
         <div className="container mx-auto h-auto flex flex-col gap-12">
           <SectionHeader title="OUR APPROACH" titleColor="text-white" desc="Explore Our Latest Design Projects and Creative Solutions" descColor="text-white" />

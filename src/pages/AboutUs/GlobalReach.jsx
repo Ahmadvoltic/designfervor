@@ -118,6 +118,8 @@ const GlobalReach = () => {
           alt="DarkBackground"
           className="w-full h-full object-cover absolute top-0 left-0 -z-10"
           src={MainBackground}
+            priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
         />
         <div className="container mx-auto flex flex-col xl:flex-row justify-center gap-12">
         <div className="w-[70vw] lg:w-[529px] h-auto flex flex-col gap-6">
