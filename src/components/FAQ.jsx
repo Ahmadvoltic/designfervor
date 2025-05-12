@@ -112,7 +112,7 @@ const FAQ = () => {
             </div>
             <div className="w-full h-full rounded-xl overflow-hidden flex justify-center items-center">
 
-              <VideoPlayer src={FAQ_Video} />
+              <VideoPlayer additionalStyling={"w-full h-full object-cover"} src={FAQ_Video} />
               {/* <video
                 autoPlay
                 muted
