@@ -16,6 +16,11 @@ import {
   MotionPortfolios,
 } from "./PortfolioArray";
 import { Star } from "@/assets/icons";
+import dynamic from "next/dynamic";
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
+  ssr: false
+});
 
 function shuffleArray(array) {
   const shuffled = [...array]; // make a copy to avoid mutating the original
@@ -121,14 +126,20 @@ const OurPortfolio = ({ servicesPortfolios }) => {
                     alt={v.title}
                     className="w-full h-full object-cover absolute top-0 left-0 -z-20"
                     src={v.imgSrc}
+                      priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
                   />
                 )}
                 {v.videoPath && (
+
+                  // <VideoPlayer additionalStyling={"w-full h-full object-cover absolute top-0 left-0 -z-20"} srcj={v.videoPath}/>
+
                   <video
                     className="w-full h-full object-cover absolute top-0 left-0 -z-20"
                     autoPlay
                     muted
                     loop
+                    preload="auto"
                     src={v.videoPath}
                   ></video>
                 )}
@@ -171,17 +182,21 @@ const OurPortfolio = ({ servicesPortfolios }) => {
                 src={details?.imgSrc}
                 alt="Client Chart"
                 className="w-full h-full object-cover"
+                  priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
               />
             )}
             {details?.videoPath && (
-              <video
-                className="w-full h-full object-cover"
-                autoPlay
-                muted
-                controls
-                loop
-                src={details?.videoPath}
-              ></video>
+              <VideoPlayer src={details?.videoPath} />
+              // <video
+              //   className="w-full h-full object-cover"
+              //   autoPlay
+              //   muted
+              //   controls
+              //   loop
+              //   preload="auto"
+              //   src={details?.videoPath}
+              // ></video>
             )}
           </div>
           <div className="w-full h-auto bg-white/30 rounded-3xl p-3">

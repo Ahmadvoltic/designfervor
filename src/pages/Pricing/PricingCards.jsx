@@ -24,7 +24,7 @@ const PricingCards = () => {
       subTitle: "Brand Starter",
       price: "1500",
       action: "buy",
-      image: <StarterPlan1  />,
+      image: <StarterPlan1 />,
       features: [
         "Web Design (upto 5 pages)",
         "Basic Branding & Logo",
@@ -37,7 +37,7 @@ const PricingCards = () => {
       subTitle: "Website Package (Most Popular)",
       price: "3500+",
       action: "buy",
-      image: <ProPlan1  />,
+      image: <ProPlan1 />,
       features: [
         "Web Design (upto 5 pages)",
         "Mobile App UI/UX (up to 10 screens)",
@@ -51,7 +51,7 @@ const PricingCards = () => {
       subTitle: "Brand + Website",
       price: "6500+",
       action: "contact",
-      image: <EnterprisePlan1  />,
+      image: <EnterprisePlan1 />,
       features: [
         "Custom Web & Mobile Design",
         "Full Branding System",
@@ -95,7 +95,10 @@ const PricingCards = () => {
                   height={200}
                   alt={v.title}
                   className="size-10 sm:size-[60px] object-contain"
+                  objectFit="cover"
                   src={PlanIcon}
+                  priority={false}
+                  loading="lazy"
                 />
                 <div className="w-full h-auto flex flex-col gap-2 sm:gap-5">
                   <SubTitle

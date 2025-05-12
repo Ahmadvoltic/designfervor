@@ -33,6 +33,8 @@ const OurAgency = () => {
                             alt="About Us"
                             className="w-full h-full object-cover hover:scale-125 transition-all duration-300"
                             src={v}
+                              priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
                         />
                     </div>
                 )
@@ -45,6 +47,8 @@ const OurAgency = () => {
             alt="DarkBackground"
             className="w-full h-full object-cover absolute top-0 left-0 -z-10"
             src={MainBackground}
+              priority={false}
+  loading="lazy"
           />
           <p className="font-semibold text-base leading-5 text-white uppercase">About Our Agency</p>
           <p className="font-medium text-[34px] text-white uppercase">Your trusted partner for business</p>

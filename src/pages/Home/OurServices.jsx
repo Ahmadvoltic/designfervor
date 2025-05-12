@@ -2,9 +2,14 @@
 import { ArrowIcon } from "@/assets/icons";
 import { FooterBg } from "@/assets/images";
 import SectionHeader from "@/components/SectionHeader";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useState, useRef } from "react";
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
+  ssr: false
+});
 
 const services = [
   {
@@ -97,6 +102,8 @@ const OurServices = () => {
           fill
           className="rounded-[36px]"
           style={{ objectFit: "cover" }}
+          priority={false}
+          loading="lazy"
         />
       </div>
       <div className="relative z-10 w-full  px-5 sm:px-7 md:px-10 lg:px-12 2xl:px-0 2xl:container 2xl:mx-auto">
@@ -106,7 +113,10 @@ const OurServices = () => {
         />
 
         <div className="mt-16 rounded-3xl overflow-hidden">
-          <div data-aos="fade-up" className="flex  flex-col lg:flex-row justify-center gap-2">
+          <div
+            data-aos="fade-up"
+            className="flex  flex-col lg:flex-row justify-center gap-2"
+          >
             {services.map((service, index) => {
               // Save refs for mobile scroll detection
               const setServiceRef = (el) => {
@@ -131,14 +141,17 @@ const OurServices = () => {
                     }`}
                 >
                   {/* Background Image or Video */}
-                  <video
+                  {/* <video
                     src={service.videoUrl}
                     autoPlay
                     muted
                     loop
                     playsInline
+                    preload="auto"
                     className="absolute blur-sm inset-0 w-full h-full object-cover"
-                  ></video>
+                  ></video> */}
+
+                  <VideoPlayer additionalStyling="absolute blur-sm inset-0 w-full h-full object-cover" src={service.videoUrl} />
 
                   <div className="absolute inset-0  bg-black opacity-55"></div>
 
@@ -150,7 +163,9 @@ const OurServices = () => {
                     <h3
                       className={`text-white lg:w-full text-start  text-2xl md:text-5xl font-medium tracking-wider ${
                         isMobile ? "lg:hidden" : "transform -rotate-90"
-                      } whitespace-nowrap z-10 absolute lg:static ${hoveredIndex === index ? "top-8 left-8":""}`}
+                      } whitespace-nowrap z-10 absolute lg:static ${
+                        hoveredIndex === index ? "top-8 left-8" : ""
+                      }`}
                     >
                       {service.title}
                     </h3>

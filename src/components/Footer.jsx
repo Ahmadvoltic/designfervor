@@ -187,6 +187,8 @@ const Footer = () => {
         alt="DarkBackground"
         className={`w-full h-full object-cover absolute top-0 left-0 -z-10`}
         src={MainBackground}
+          priority={true} // Set to true only for above-the-fold images
+
       />
 
       <div
@@ -291,6 +293,8 @@ const Footer = () => {
             alt="this is company logo"
             width={150}
             height={46}
+              priority={true} // Set to true only for above-the-fold images
+ 
           />
 
           <div className="flex flex-row flex-wrap justify-center gap-3 sm:gap-5">

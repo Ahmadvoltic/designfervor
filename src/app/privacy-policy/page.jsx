@@ -1,5 +1,7 @@
+import dynamic from 'next/dynamic';
 import React from 'react'
-import PrivacyPolicy from '@/pages/Privacy-Policy/page'
+const PrivacyPolicy = dynamic(()=>import('@/pages/Privacy-Policy/page'),{ssr:true})
+
 
 export const metadata = {
   title: "Privacy Policy - Design Tingle",

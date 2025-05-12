@@ -27,9 +27,14 @@ import ArrowCircle from "@/components/Buttons/ArrowCircle";
 import Model from "@/components/Model/Model";
 import SectionHeader from "@/components/SectionHeader";
 import Question from "@/components/Texts/Question";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
+
+const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
+  ssr: false
+});
 
 const services = [
   {
@@ -112,17 +117,21 @@ function MediaRenderer({ src, className = "", ...props }) {
   const isVideo = typeof src === "string" && src.endsWith(".mp4");
 
   return isVideo ? (
-    <video
-      src={src}
-      autoPlay
-      muted
-      loop
-      className={`object-cover w-full h-full ${className}`}
-      {...props}
-    />
+    <VideoPlayer additionalStyling={`object-cover w-full h-full ${className}`} src={src} />
+    // <video
+    //   src={src}
+    //   autoPlay
+    //   muted
+    //   loop
+    //   preload="auto"
+    //   className={`object-cover w-full h-full ${className}`}
+    //   {...props}
+    // />
   ) : (
     <Image
       src={src}
+      priority={false}
+      loading="lazy"
       alt="Media"
       width={1000}
       height={1000}
@@ -169,15 +178,19 @@ const OurWork = () => {
                     src={service.image}
                     alt="this is Our work Image"
                     className="rounded-4xl w-full h-full object-cover"
+                    priority={false}
+                    loading="lazy"
                   />
                 ) : (
-                  <video
-                    src={service.video}
-                    autoPlay
-                    muted
-                    loop
-                    className="w-full rounded-4xl h-full object-cover"
-                  ></video>
+                  <VideoPlayer src={service.video} additionalStyling={"w-full rounded-4xl h-full object-cover"} />
+                  // <video
+                  //   src={service.video}
+                  //   autoPlay
+                  //   muted
+                  //   loop
+                  //   preload="auto"
+                  //   className="w-full rounded-4xl h-full object-cover"
+                  // ></video>
                 )}
               </div>
 

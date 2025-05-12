@@ -51,6 +51,8 @@ const ImageWithText = ({
               alt="Mobile"
               className="w-full h-full object-cover"
               src={sectionImage}
+                priority={false} // Set to true only for above-the-fold images
+  loading="lazy"
             />
           
           <div className="w-full h-full absolute top-0 left-0 flex justify-between items-center">
