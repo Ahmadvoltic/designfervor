@@ -1,3 +1,4 @@
+'use client'
 import { TeamMember } from "@/assets/images";
 import ButterflyLoader from "@/components/ButterflyLoader";
 import Description from "@/components/Texts/Description";
