@@ -1,3 +1,4 @@
+'use client'
 import { AboutUs1, AboutUs2, AboutUs3, MainBackground } from "@/assets/images";
 import ButterflyLoader from "@/components/ButterflyLoader";
 import Description from "@/components/Texts/Description";
