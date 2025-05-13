@@ -176,13 +176,13 @@ const VideoPlayer = ({ src, poster, additionalStyling, props }) => {
   return (
     <div className="video-player-container h-full w-full relative">
       {isLoading && (
-        <div className="loading-overlay absolute inset-0 flex justify-center items-center w-full h-full bg-black bg-opacity-50 z-10">
+        <div className="loading-overlay absolute inset-0 flex justify-center items-center w-full h-full   z-10">
           <ButterflyLoader/>
         </div>
       )}
       
       {error && (
-        <div className="error-message absolute inset-0 flex flex-col justify-center items-center w-full h-full bg-black bg-opacity-50 z-10 text-white">
+        <div className="error-message absolute inset-0 flex flex-col justify-center items-center w-full h-full  z-10 text-white">
           <p>{error}</p>
           <button 
             className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"

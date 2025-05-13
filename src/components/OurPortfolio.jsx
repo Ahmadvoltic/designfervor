@@ -179,7 +179,7 @@ const OurPortfolio = ({ servicesPortfolios }) => {
         </Swiper>
       </div>
       <Model showModel={viewDetail} setShowModel={setViewDetail}>
-        <div className="w-full h-[824px] flex flex-col gap-3">
+        <div className="w-full lg:h-[824px] flex flex-col gap-3">
           {/* <p className="text-3xl text-white font-medium">{details?.title}</p> */}
           <div className="w-full flex-grow flex bg-white/30 rounded-[20px] justify-center items-center overflow-hidden">
             {details?.imgSrc && (

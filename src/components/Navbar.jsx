@@ -6,6 +6,7 @@ import { Logo } from "@/assets/images";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
+
 const Navbar = () => {
   const pathName = usePathname();
   const pageMap = {
@@ -129,6 +130,7 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  
 
   return (
     <nav
@@ -138,6 +140,7 @@ const Navbar = () => {
     >
       <div
         data-aos="fade-down"
+         data-aos-offset="0"
         className="container mx-auto w-full h-auto flex justify-between items-center gap-2.5"
       >
         {/* Logo */}
