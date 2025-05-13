@@ -11,6 +11,7 @@ import {
   ProPlan,
   StarterPlan,
 } from "@/assets/images";
+import ButterflyLoader from "@/components/ButterflyLoader";
 import Description from "@/components/Texts/Description";
 import Note from "@/components/Texts/Note";
 import SubTitle from "@/components/Texts/SubTitle";
@@ -99,6 +100,7 @@ const PricingCards = () => {
                   src={PlanIcon}
                   priority={false}
                   loading="lazy"
+                  onLoad={()=>{<ButterflyLoader/>}}
                 />
                 <div className="w-full h-auto flex flex-col gap-2 sm:gap-5">
                   <SubTitle

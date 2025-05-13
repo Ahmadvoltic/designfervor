@@ -1,4 +1,5 @@
 import { TeamMember } from "@/assets/images";
+import ButterflyLoader from "@/components/ButterflyLoader";
 import Description from "@/components/Texts/Description";
 import Image from "next/image";
 import React from "react";
@@ -20,6 +21,7 @@ const WhyChooseUs = () => {
               src={TeamMember}
                 priority={false} 
   loading="lazy"
+  onLoad={()=>{<ButterflyLoader/>}}
             />
             <p className="font-semibold text-sm leading-5 text-white uppercase absolute z-30 bottom-[30px] left-2.5">
               Fahad Nakash

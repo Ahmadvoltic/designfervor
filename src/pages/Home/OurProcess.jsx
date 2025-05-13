@@ -1,4 +1,6 @@
+'use client'
 import { FooterBg } from "@/assets/images";
+import ButterflyLoader from "@/components/ButterflyLoader";
 import SectionHeader from "@/components/SectionHeader";
 import Image from "next/image";
 import React from "react";
@@ -46,6 +48,7 @@ const OurProcess = () => {
           src={FooterBg || "/fallback-image.jpg"}
           alt="background image"
           fill
+          onLoad={()=>{<ButterflyLoader/>}}
           className="rounded-[36px]"
           style={{ objectFit: "cover" }}
         />
