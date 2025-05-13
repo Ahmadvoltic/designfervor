@@ -62,4 +62,4 @@ export {default as LP7} from "./logo_portfolios/L7.webp"
 export {default as LP8} from "./logo_portfolios/L9.webp"
 // Motion Portfolios
 export {default as MP1} from "./motion_portfolios/1.gif"
-// export {default as MainBackground2} from "./MainBackground2.svg"
+export {default as User2} from "./user2.png"

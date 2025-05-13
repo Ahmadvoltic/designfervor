@@ -19,8 +19,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ToastContainer, toast } from "react-toastify";
 
 const socialMedia = [
-  { icon: <Facebook className="w-6 h-6" />, href: "https://facebook.com" },
-  { icon: <Linkdin className="w-6 h-6" />, href: "https://linkedin.com" },
+  { icon: <Facebook className="w-6 h-6" />, href: "https://www.facebook.com/people/Design-Tingle/61575756436145/" },
+  { icon: <Linkdin className="w-6 h-6" />, href: "https://www.linkedin.com/company/deisgn-tingle/" },
   { icon: <Tweeter className="w-6 h-6" />, href: "https://twitter.com" },
 ];
 
@@ -228,6 +228,7 @@ const Footer = () => {
             <div className="flex justify-end gap-4">
               {socialMedia.map((item, index) => (
                 <Link
+                target="_blank"
                   key={index}
                   href={item.href}
                   className="bg-primary rounded-full size-12 flex items-center justify-center text-secondary hover:opacity-90 transition-opacity"

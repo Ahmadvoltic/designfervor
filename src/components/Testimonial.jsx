@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import SectionHeader from "./SectionHeader";
 import Image from "next/image";
-import { MainBackground, User } from "@/assets/images";
+import { MainBackground, User, User2 } from "@/assets/images";
 import { CommaIcon } from "@/assets/icons";
 import SubTitle from "./Texts/SubTitle";
 import ButterflyLoader from "./ButterflyLoader";
@@ -100,7 +100,8 @@ const Testimonial = () => {
                   height={42}
                   alt="User"
                   className="size-[42px] rounded-full"
-                  src={User}
+                  
+                  src={User2}
                   priority={false} 
                   loading="lazy"
                   onLoad={()=>{<ButterflyLoader/>}}
@@ -109,7 +110,7 @@ const Testimonial = () => {
                   <SubTitle
                     textSize={`${clicked ? "2xl" : "[28px]"}`}
                     textColor={`${clicked ? "text-primary" : "text-white"}`}
-                    text="Danial Mark"
+                    text="Sara Obito"
                     additionalStyling={"text-center"}
                   />
                   <p className="font-normal text-center lg:text-start text-xs text-white Poppins">

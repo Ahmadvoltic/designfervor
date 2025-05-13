@@ -136,10 +136,10 @@ const OurServices = () => {
                       hoveredIndex === index
                         ? isMobile
                           ? "h-[500px] mb-4"
-                          : "lg:w-[45%] h-[600px]"
+                          : "lg:w-[45%] h-[700px]"
                         : isMobile
                         ? "h-[150px] mb-4"
-                        : "lg:w-[13.75%] h-[600px]"
+                        : "lg:w-[13.75%] h-[700px]"
                     }`}
                 >
                   {/* Background Image or Video */}
