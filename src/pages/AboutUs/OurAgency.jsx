@@ -1,4 +1,5 @@
 import { AboutUs1, AboutUs2, AboutUs3, MainBackground } from "@/assets/images";
+import ButterflyLoader from "@/components/ButterflyLoader";
 import Description from "@/components/Texts/Description";
 import Image from "next/image";
 import React from "react";
@@ -17,6 +18,9 @@ const OurAgency = () => {
             alt="DarkBackground"
             className="w-full h-full object-cover absolute top-0 left-0 -z-10"
             src={MainBackground}
+                          priority={false}
+  loading="lazy"
+            onLoad={()=>{<ButterflyLoader/>}}
           />
           <p data-aos="fade-up" data-aos-delay="550" className="font-semibold text-base leading-5 text-white uppercase">About Our Agency</p>
           <p data-aos="fade-up" data-aos-delay="650" className="font-medium text-[34px] text-white uppercase">Your trusted partner for business</p>
@@ -33,8 +37,9 @@ const OurAgency = () => {
                             alt="About Us"
                             className="w-full h-full object-cover hover:scale-125 transition-all duration-300"
                             src={v}
-                              priority={false} // Set to true only for above-the-fold images
+                              priority={false}
   loading="lazy"
+  onLoad={()=>{<ButterflyLoader/>}}
                         />
                     </div>
                 )
@@ -49,6 +54,7 @@ const OurAgency = () => {
             src={MainBackground}
               priority={false}
   loading="lazy"
+  onLoad={()=>{<ButterflyLoader/>}}
           />
           <p className="font-semibold text-base leading-5 text-white uppercase">About Our Agency</p>
           <p className="font-medium text-[34px] text-white uppercase">Your trusted partner for business</p>

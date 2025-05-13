@@ -1,6 +1,7 @@
 "use client";
 import { ArrowIcon } from "@/assets/icons";
 import { FooterBg } from "@/assets/images";
+import ButterflyLoader from "@/components/ButterflyLoader";
 import SectionHeader from "@/components/SectionHeader";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -104,6 +105,7 @@ const OurServices = () => {
           style={{ objectFit: "cover" }}
           priority={false}
           loading="lazy"
+          onLoad={()=>{<ButterflyLoader/>}}
         />
       </div>
       <div className="relative z-10 w-full  px-5 sm:px-7 md:px-10 lg:px-12 2xl:px-0 2xl:container 2xl:mx-auto">

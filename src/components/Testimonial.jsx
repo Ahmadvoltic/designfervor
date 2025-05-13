@@ -5,6 +5,7 @@ import Image from "next/image";
 import { MainBackground, User } from "@/assets/images";
 import { CommaIcon } from "@/assets/icons";
 import SubTitle from "./Texts/SubTitle";
+import ButterflyLoader from "./ButterflyLoader";
 
 const Testimonial = () => {
   const [clicked, setClicked] = useState(false);
@@ -32,8 +33,11 @@ const Testimonial = () => {
             alt="DarkBackground"
             className="w-full h-full object-cover absolute top-0 left-0 -z-10"
             src={MainBackground}
-              priority={false} // Set to true only for above-the-fold images
-  loading="lazy"
+            priority={false}
+            loading="lazy"
+            onLoad={() => {
+              <ButterflyLoader />;
+            }}
           />
           <CommaIcon />
           <p
@@ -71,15 +75,16 @@ const Testimonial = () => {
                   alt="User"
                   className="size-[42px] rounded-full"
                   src={User}
-                    priority={false} // Set to true only for above-the-fold images
-  loading="lazy"
+                  priority={false} 
+                  loading="lazy"
+                  onLoad={()=>{<ButterflyLoader/>}}
                 />
                 <div className="w-fit h-auto flex flex-col gap-1">
                   <SubTitle
                     textSize={`${clicked ? "[28px]" : "2xl"}`}
                     textColor={`${clicked ? "text-white" : "text-primary"}`}
                     text="Milano Joe"
-                    additionalStyling={'text-center'}
+                    additionalStyling={"text-center"}
                   />
                   <p className="font-normal text-center lg:text-start text-xs text-white Poppins">
                     Creative Director
@@ -96,15 +101,16 @@ const Testimonial = () => {
                   alt="User"
                   className="size-[42px] rounded-full"
                   src={User}
-                    priority={false} // Set to true only for above-the-fold images
-  loading="lazy"
+                  priority={false} 
+                  loading="lazy"
+                  onLoad={()=>{<ButterflyLoader/>}}
                 />
                 <div className="w-fit h-auto flex flex-col gap-1">
                   <SubTitle
                     textSize={`${clicked ? "2xl" : "[28px]"}`}
                     textColor={`${clicked ? "text-primary" : "text-white"}`}
                     text="Danial Mark"
-                    additionalStyling={'text-center'}
+                    additionalStyling={"text-center"}
                   />
                   <p className="font-normal text-center lg:text-start text-xs text-white Poppins">
                     Marketing Director

@@ -17,10 +17,14 @@ import {
 } from "./PortfolioArray";
 import { Star } from "@/assets/icons";
 import dynamic from "next/dynamic";
+import ButterflyLoader from "./ButterflyLoader";
 
-const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
-  ssr: false
-});
+const VideoPlayer = dynamic(
+  () => import("@/components/VideoPlayer/VideoPlayer"),
+  {
+    ssr: false,
+  }
+);
 
 function shuffleArray(array) {
   const shuffled = [...array]; // make a copy to avoid mutating the original
@@ -53,13 +57,9 @@ const OurPortfolio = ({ servicesPortfolios }) => {
   const [viewDetail, setViewDetail] = useState(false);
   const [details, setDetails] = useState();
 
-  const randomized = useMemo(()=>{
-    
-    
+  const randomized = useMemo(() => {
     return shuffleArray(portfolios);
-  
-  
-  },[]) 
+  }, []);
 
   const PortfolioArray = servicesPortfolios || randomized;
 
@@ -132,12 +132,11 @@ const OurPortfolio = ({ servicesPortfolios }) => {
                     alt={v.title}
                     className="w-full h-full object-cover absolute top-0 left-0 -z-20"
                     src={v.imgSrc}
-                      priority={false} // Set to true only for above-the-fold images
-  loading="lazy"
+                    priority={false}
+                    onLoad={()=>{<ButterflyLoader/>}}
                   />
                 )}
                 {v.videoPath && (
-
                   // <VideoPlayer additionalStyling={"w-full h-full object-cover absolute top-0 left-0 -z-20"} srcj={v.videoPath}/>
 
                   <video
@@ -166,10 +165,10 @@ const OurPortfolio = ({ servicesPortfolios }) => {
                       <span className="w-[30px] border border-solid border-white" />
                       {/* <Description textColor="text-white" text={v.subTitle} /> */}
                       <SubTitle
-                      textSize="[28px]"
-                      text={v.subTitle}
-                      textColor="text-white"
-                    />
+                        textSize="[28px]"
+                        text={v.subTitle}
+                        textColor="text-white"
+                      />
                       <span className="w-[30px] border border-solid border-white" />
                     </div>
                   </div>
@@ -188,8 +187,9 @@ const OurPortfolio = ({ servicesPortfolios }) => {
                 src={details?.imgSrc}
                 alt="Client Chart"
                 className="w-full h-full object-cover"
-                  priority={false} // Set to true only for above-the-fold images
-  loading="lazy"
+                priority={false} 
+                loading="lazy"
+                onLoad={()=>{<ButterflyLoader/>}}
               />
             )}
             {details?.videoPath && (

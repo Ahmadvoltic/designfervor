@@ -8,14 +8,16 @@ import Question from "./Texts/Question";
 import Description from "./Texts/Description";
 import SecondaryButton from "./Buttons/SecondaryButton";
 import dynamic from "next/dynamic";
+import ButterflyLoader from "./ButterflyLoader";
 
-const VideoPlayer = dynamic(() => import('@/components/VideoPlayer/VideoPlayer'), {
-  ssr: false
-});
+const VideoPlayer = dynamic(
+  () => import("@/components/VideoPlayer/VideoPlayer"),
+  {
+    ssr: false,
+  }
+);
 
 const FAQ = () => {
-
-
   const faqs = [
     {
       question: "What services does DesignTingle offer?",
@@ -97,8 +99,9 @@ const FAQ = () => {
               alt="DarkBackground"
               className="w-full h-full object-cover absolute top-0 left-0 -z-10"
               src={MainBackground}
-                priority={false} // Set to true only for above-the-fold images
-  loading="lazy"
+              priority={false}
+              loading="lazy"
+              onLoad={()=>{<ButterflyLoader/>}}
             />
             <div
               data-aos="fade-down"
@@ -111,8 +114,10 @@ const FAQ = () => {
               />
             </div>
             <div className="w-full h-full rounded-xl overflow-hidden flex justify-center items-center">
-
-              <VideoPlayer additionalStyling={"w-full h-full object-cover"} src={FAQ_Video} />
+              <VideoPlayer
+                additionalStyling={"w-full h-full object-cover"}
+                src={FAQ_Video}
+              />
               {/* <video
                 autoPlay
                 muted
@@ -122,7 +127,12 @@ const FAQ = () => {
                 src={FAQ_Video}
               ></video> */}
             </div>
-            <SecondaryButton largerHeight={`2xl:h-15`} goto={`/contact-us`} dataAos={`fade-up`} buttonText="Contact Us" />
+            <SecondaryButton
+              largerHeight={`2xl:h-15`}
+              goto={`/contact-us`}
+              dataAos={`fade-up`}
+              buttonText="Contact Us"
+            />
           </div>
         </div>
       </div>

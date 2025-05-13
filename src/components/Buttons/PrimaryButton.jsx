@@ -10,7 +10,7 @@ const PrimaryButton = ({
   dataAos,
   dataAosDelay,
   onClick,
-  goto = "/contact-us",
+  goto = "https://calendly.com/voltic-ai/design-tingle",
 }) => {
   const router = useRouter();
   return (

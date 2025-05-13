@@ -23,6 +23,7 @@ import {
   WP5,
   WP6,
 } from "@/assets/images";
+import ButterflyLoader from "@/components/ButterflyLoader";
 import ArrowCircle from "@/components/Buttons/ArrowCircle";
 import Model from "@/components/Model/Model";
 import SectionHeader from "@/components/SectionHeader";
@@ -117,7 +118,7 @@ function MediaRenderer({ src, className = "", ...props }) {
   const isVideo = typeof src === "string" && src.endsWith(".mp4");
 
   return isVideo ? (
-    <VideoPlayer additionalStyling={`object-cover w-full h-full ${className}`} src={src} />
+    <VideoPlayer additionalStyling={`object-cover w-full h-full ${className}`}  src={src} />
     // <video
     //   src={src}
     //   autoPlay
@@ -136,6 +137,7 @@ function MediaRenderer({ src, className = "", ...props }) {
       width={1000}
       height={1000}
       className={`object-cover w-full h-full ${className}`}
+      onLoad={()=>{<ButterflyLoader/>}}
       {...props}
     />
   );
@@ -144,6 +146,8 @@ function MediaRenderer({ src, className = "", ...props }) {
 const OurWork = () => {
   const [viewDetail, setViewDetail] = useState(false);
   const [details, setDetails] = useState();
+  const [nestedpopup, setnestedpopup] = useState(false);
+  const [showasset,setshowasset] = useState()
   return (
     <div className="relative w-full  py-5 sm:py-7 md:py-10 lg:py-12 xl:py-25 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-20 2xl:px-0 overflow-hidden">
       <div className="absolute -top-10 -right-32 animate-[spin_8s_linear_infinite] -z-0 ">
@@ -180,6 +184,7 @@ const OurWork = () => {
                     className="rounded-4xl w-full h-full object-cover"
                     priority={false}
                     loading="lazy"
+                    onLoad={()=>{<ButterflyLoader/>}}
                   />
                 ) : (
                   <VideoPlayer src={service.video} additionalStyling={"w-full rounded-4xl h-full object-cover"} />
@@ -218,45 +223,95 @@ const OurWork = () => {
         <div className="w-full h-auto flex flex-col gap-3">
           {/* First Row */}
           <div className="w-full h-[170px] flex justify-between items-center gap-3">
-            <div className="h-full w-[60%]  rounded-[20px] overflow-hidden flex justify-center items-center">
+            <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[0]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-[60%] cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
               <MediaRenderer src={details?.assets[0]} />
             </div>
 
-            <div className="h-full w-[20%]  rounded-[20px] overflow-hidden flex justify-center items-center">
+            <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[1]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-[20%] cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
               <MediaRenderer src={details?.assets[1]} />
             </div>
-            <div className="h-full w-[20%]  rounded-[20px] overflow-hidden flex justify-center items-center">
+            <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[2]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-[20%] cursor-pointer  rounded-[20px] overflow-hidden flex justify-center items-center">
               <MediaRenderer src={details?.assets[2]} />
             </div>
           </div>
           {/* Middle Row */}
           <div className="w-full h-[412px] flex justify-between items-center gap-3">
             <div className="h-full w-[65%]  overflow-hidden flex justify-between gap-3 items-center">
-              <div className="w-full h-full rounded-[20px] overflow-hidden flex justify-center items-center">
+              <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[3]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="w-full h-full cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
                 <MediaRenderer src={details?.assets[3]} />
               </div>
-              <div className="w-full h-full rounded-[20px] overflow-hidden flex justify-center items-center">
+              <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[4]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="w-full h-full cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
                 <MediaRenderer src={details?.assets[4]} />
               </div>
             </div>
             <div className="h-full w-[35%] flex flex-col justify-between gap-3">
-              <div className="h-full w-full  rounded-[20px] overflow-hidden flex justify-center items-center">
+              <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[5]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-full cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
                 <MediaRenderer src={details?.assets[5]} />
               </div>
-              <div className="h-full w-full  rounded-[20px] overflow-hidden flex justify-center items-center">
+              <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[6]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-full cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
                 <MediaRenderer src={details?.assets[6]} />
               </div>
             </div>
           </div>
           {/* End Row */}
           <div className="w-full h-[170px] flex justify-between items-center gap-3">
-            <div className="h-full w-[40%]  rounded-[20px] overflow-hidden flex justify-center items-center">
+            <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[7]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-[40%] cursor-pointer  rounded-[20px] overflow-hidden flex justify-center items-center">
               <MediaRenderer src={details?.assets[7]} />
             </div>
-            <div className="h-full w-[60%]  rounded-[20px] overflow-hidden flex justify-center items-center">
+            <div onClick={()=>{
+              setshowasset(<MediaRenderer src={details?.assets[8]} />)
+              setnestedpopup(!nestedpopup)
+              // setViewDetail(!viewDetail)
+
+            }} className="h-full w-[60%] cursor-pointer rounded-[20px] overflow-hidden flex justify-center items-center">
               <MediaRenderer src={details?.assets[8]} />
             </div>
           </div>
+        </div>
+      </Model>
+      <Model showModel={nestedpopup} setShowModel={setnestedpopup}>
+        <div className="w-full h-full rounded-3xl overflow-hidden">
+          {showasset}
         </div>
       </Model>
     </div>
