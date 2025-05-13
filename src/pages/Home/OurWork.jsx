@@ -118,7 +118,10 @@ function MediaRenderer({ src, className = "", ...props }) {
   const isVideo = typeof src === "string" && src.endsWith(".mp4");
 
   return isVideo ? (
+    <>
+    {console.log('enter the video section',src)}
     <VideoPlayer additionalStyling={`object-cover w-full h-full ${className}`}  src={src} />
+    </>
     // <video
     //   src={src}
     //   autoPlay
