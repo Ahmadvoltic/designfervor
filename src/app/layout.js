@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AOS from "@/components/AOS/AOS";
+import Script from "next/script";
 
 const orbitron = Orbitron({
   variable: "--font-orbitron",
@@ -28,6 +29,20 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <head>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-93YZ8T73RE"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-93YZ8T73RE');
+          `}
+        </Script>
+      </head>
       <body
         className={`${orbitron.variable} ${MontserratSubrayadaFont.variable} ${poppins.variable} antialiased`}
       >
