@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #CCFF00;
-  --color-secondary: #601FE9;
+  --color-primary: #fd5f16;
+  --color-secondary: #00B8A9;
   --font-Orbitron: 'Orbitron', sans-serif;
   --font-poppins: 'Poppins', sans-serif;
   --font-montserrat-subrayada: 'Montserrat Subrayada', sans-serif;

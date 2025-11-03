@@ -22,8 +22,8 @@ const MontserratSubrayadaFont = Montserrat_Subrayada({
   weight: ["400", "700"],
 });
 export const metadata = {
-  title: "Design Tingle",
-  description: "Powered By Design Tingle",
+  title: "Design Fervor",
+  description: "Powered By Design Fervor",
 };
 
 export default function RootLayout({ children }) {

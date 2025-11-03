@@ -149,7 +149,7 @@ const Navbar = () => {
           data-aos="fade-right"
           className="w-[123px] h-[38.02px] overflow-hidden cursor-pointer flex justify-start items-center"
         >
-          <Image
+          {/* <Image
             width={130}
             height={50}
             alt="Tingle_Logo"
@@ -157,7 +157,7 @@ const Navbar = () => {
             src={Logo}
               priority={true} // Set to true only for above-the-fold images
 
-          />
+          /> */}
         </div>
         {/* Meeting Button */}
         <div data-aos="fade-left" className="hidden md:block">

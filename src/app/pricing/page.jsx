@@ -6,8 +6,8 @@ const Pricing = dynamic(()=>import('@/pages/Pricing/page'),{ssr:true})
 
 
 export const metadata = {
-  title: "Pricing - Design Tingle",
-  description: "Powered By Design Tingle",
+  title: "Pricing - Design Fervor",
+  description: "Powered By Design Fervor",
 };
 const PricingPage = () => {
   return (

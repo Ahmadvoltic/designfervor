@@ -153,7 +153,7 @@ const OurServices = () => {
                     className="absolute blur-sm inset-0 w-full h-full object-cover"
                   ></video> */}
 
-                  <VideoPlayer additionalStyling="absolute blur-sm inset-0 w-full h-full object-cover" src={service.videoUrl} />
+                  {/* <VideoPlayer additionalStyling="absolute blur-sm inset-0 w-full h-full object-cover" src={service.videoUrl} /> */}
 
                   <div className="absolute inset-0  bg-black opacity-55"></div>
 

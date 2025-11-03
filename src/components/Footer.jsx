@@ -249,7 +249,7 @@ const Footer = () => {
             <div className="flex gap-1 items-center">
               <AtTheRate />
               <Note
-                text="Info@designtingle"
+                text="Info@designfervor"
                 additionalStyling="text-lg Poppins"
               />
             </div>
@@ -323,7 +323,7 @@ const Footer = () => {
             })}
           </div>
 
-          <Note text="DesignTingle © 2025" additionalStyling="Poppins" />
+          <Note text="DesignFervor © 2025" additionalStyling="Poppins" />
         </div>
       </div>
     </div>

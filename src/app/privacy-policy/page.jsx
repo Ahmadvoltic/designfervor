@@ -4,8 +4,8 @@ const PrivacyPolicy = dynamic(()=>import('@/pages/Privacy-Policy/page'),{ssr:tru
 
 
 export const metadata = {
-  title: "Privacy Policy - Design Tingle",
-  description: "Powered By Design Tingle",
+  title: "Privacy Policy - Design Fervor",
+  description: "Powered By Design Fervor",
 };
 
 const PrivacyPolicyPage = () => {

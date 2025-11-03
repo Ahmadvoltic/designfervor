@@ -20,29 +20,29 @@ const VideoPlayer = dynamic(
 const FAQ = () => {
   const faqs = [
     {
-      question: "What services does DesignTingle offer?",
+      question: "What services does DesignFervor offer?",
       answer:
-        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+        "DesignFervor delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
     },
     {
       question: "How does the design process work?",
       answer:
-        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+        "DesignFervor delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
     },
     {
       question: "Can I request revisions during the project?",
       answer:
-        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+        "DesignFervor delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
     },
     {
       question: "What types of businesses do you typically work with?",
       answer:
-        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+        "DesignFervor delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
     },
     {
-      question: "What’s your pricing like?",
+      question: "What's your pricing like?",
       answer:
-        "DesignTingle delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
+        "DesignFervor delivers a wide range of creative services to help businesses level up their brand and digital presence. Our core offerings include UI/UX design, graphic design, web design, motion graphics, and animation. Whether you need a full website, a standout brand identity, or dynamic visuals, we've got you covered.",
     },
   ];
 
@@ -114,10 +114,10 @@ const FAQ = () => {
               />
             </div>
             <div className="w-full h-full rounded-xl overflow-hidden flex justify-center items-center">
-              <VideoPlayer
+              {/* <VideoPlayer
                 additionalStyling={"w-full h-full object-cover"}
                 src={FAQ_Video}
-              />
+              /> */}
               {/* <video
                 autoPlay
                 muted

@@ -177,7 +177,7 @@ const PrivacyPolicy = () => {
           <div className="w-full h-auto flex flex-col gap-3 sm:gap-6">
             <Heading text="Privacy Policy" />
             <Line
-              boldText="DesignTingle "
+              boldText="DesignFervor "
               text="is committed to protecting your privacy. This Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you visit our website or engage with our services."
             />
           </div>
@@ -199,14 +199,14 @@ const PrivacyPolicy = () => {
                   {v.title === "7. Your Rights" && (
                     <p className="font-normal text-lg leading-[29px] text-black Poppins">
                       To exercise any of these rights, contact us at{" "}
-                      <span className="font-medium">Info@designtingle.</span>
+                      <span className="font-medium">Info@designfervor.</span>
                     </p>
                   )}
                   {v.title === "12. Contact Us" && (
                     <ul className="text-black Poppins">
-                      <Line boldText="Design Tingle" />
-                      <Line boldText="Info@designtingle" />
-                      <Line text="Email: Info@designtingle" />
+                      <Line boldText="Design Fervor" />
+                      <Line boldText="Info@designfervor" />
+                      <Line text="Email: Info@designfervor" />
                       <Line text="Phone: +1 206 701 6598" />
                     </ul>
                   )}

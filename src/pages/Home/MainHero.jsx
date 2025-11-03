@@ -38,10 +38,10 @@ const MainHero = () => {
     >
       {/* Background Video */}
       <div className="absolute -z-20 top-0 left-0 w-full h-full">
-        <VideoPlayer
+        {/* <VideoPlayer
           additionalStyling={"w-full h-full blur-sm object-cover"}
           src="/videos/MainVideo.mp4"
-        />
+        /> */}
         {/* <video 
           src="/videos/MainVideo.mp4"
           autoPlay

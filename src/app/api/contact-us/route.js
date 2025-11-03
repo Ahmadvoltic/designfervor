@@ -117,11 +117,11 @@ async function sendAdminNotification({ name, email, phone, message }) {
        <div style="width: auto padding: 20px; display: flex; justify-content: flex-center; align-items: center; overflow:hidden">
           <div style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);margin:0 auto">
             <div style="background-color: #ffffff; width:100%; padding: 20px; display: flex; align-items: center;jusitify-content:center;">
-              <img 
+              <img
                 src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746528589/Logo_mfbwsn.png"
             width="95"
             height="40"
-                alt="Design Tingle" 
+                alt="Design Fervor"
                 style="margin:0 auto"
               />
             </div>
@@ -166,11 +166,11 @@ async function sendUserConfirmation({ email, name }) {
         <div style="width: auto padding: 20px; display: flex; justify-content: flex-center; align-items: center; overflow:hidden">
           <div style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);margin:0 auto">
             <div style="background-color: #ffffff; width:100%; padding: 20px; display: flex; align-items: center;jusitify-content:center;">
-              <img 
+              <img
                 src="https://res.cloudinary.com/dbta5fj2e/image/upload/v1746528589/Logo_mfbwsn.png"
             width="95"
             height="40"
-                alt="Design Tingle" 
+                alt="Design Fervor"
                 style="margin:0 auto"
               />
             </div>
@@ -180,13 +180,13 @@ async function sendUserConfirmation({ email, name }) {
             <div style="padding: 20px; color: black; font-size: 14px; text-align: left;">
               <p>Hello ${name},</p>
               <p>Thank you for getting in touch with us! We have received your message and will get back to you as soon as possible. Our team is reviewing your inquiry, and we will do our best to respond within 48 hours.</p>
-              <p>If your matter is urgent, feel free to reply to this email or contact us at 
-                <a href="https://www.DesignTingle.com/contact-us" style="color: #684FFF; text-decoration: none;">https://www.DesignTingle.com/contact-us</a> 
+              <p>If your matter is urgent, feel free to reply to this email or contact us at
+                <a href="https://www.DesignFervor.com/contact-us" style="color: #684FFF; text-decoration: none;">https://www.DesignFervor.com/contact-us</a>
                 or <span style="color: #684FFF;">+1 206 701 6598</span>.
               </p>
               <p>We appreciate your patience and look forward to assisting you!</p>
               <p><strong>Best regards,</strong></p>
-              <p>Design Tingle's Team</p>
+              <p>Design Fervor's Team</p>
             </div>
           </div>
         </div>

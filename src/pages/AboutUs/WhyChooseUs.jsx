@@ -8,7 +8,7 @@ import React from "react";
 const WhyChooseUs = () => {
   return (
     <div className="w-full h-auto pt-5 sm:pt-7 md:pt-10 lg:pt-12 xl:pt-25 px-5 sm:px-7 md:px-10 lg:px-12 xl:px-25 overflow-hidden">
-      <div className="container mx-auto h-auto flex flex-col xl:flex-row justify-center items-center gap-12 xl:items-start">
+      {/* <div className="container mx-auto h-auto flex flex-col xl:flex-row justify-center items-center gap-12 xl:items-start">
         <div className="w-[90vw] md:w-[532px] h-[301px] relative">
           <div
             data-aos="fade-right"
@@ -54,7 +54,7 @@ const WhyChooseUs = () => {
             text="Our team applies its extensive experience to provide expert consultancy, helping you build stronger, more effective strategies. Through years of industry experience, we've honed our skills and learned that success is built on the ability to adapt across various channels."
           />
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };
